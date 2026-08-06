@@ -282,7 +282,7 @@ ex:Situation_Customs_HLXU      a mar:CustomsControlSituation ;
     dmfo:situatedAt         ex:Gate_CTA_South ;
     rdfs:comment "Customs control situation under the EU UCC."@en .
 
-# Deliberate governance gap (ACQ-IV-04, Paper §4.3 negative cases):
+# Deliberate governance gap (ACQ-20, Paper §4.3 negative cases):
 # a generic dul:Situation that includes a manifestation but declares no
 # regime. Modelled as plain dul:Situation rather than mar:CustodyTransferSituation
 # so SHACL's profile-level M-02 (which targets the custody class) does
@@ -290,4 +290,4 @@ ex:Situation_Customs_HLXU      a mar:CustomsControlSituation ;
 ex:Situation_PendingHandover_MSKU  a dul:Situation ;
     dul:includesObject  ex:M_InYard_MSKU ;
     dmfo:situatedAt         ex:Yard_CTA ;
-    rdfs:comment "Pending-handover situation with no declared regime — used by ACQ-IV-04 absence detection."@en .
+    rdfs:comment "Pending-handover situation with no declared regime — used by ACQ-20 absence detection."@en .

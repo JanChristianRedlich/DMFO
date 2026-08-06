@@ -4,6 +4,13 @@ Five-step procedure for a new domain author, following Paper §4.4.
 The maritime and food profiles in [`profiles/`](../../profiles/) are
 worked examples.
 
+> **Prefer a walkthrough?**
+> [`docs/TUTORIAL_MINIMAL_PROFILE.md`](../TUTORIAL_MINIMAL_PROFILE.md)
+> builds a minimal profile from scratch step by step, running the
+> conformance validator after each step. Use it if this is your first
+> DMFO profile; use the reference below when you know what you want
+> and need the checklist.
+
 ---
 
 ## Step 1 — Identify domain classes per slot

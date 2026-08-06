@@ -119,7 +119,9 @@ PROFILES_DIR = REPO_ROOT / "profiles"
 ACQ_DIR = REPO_ROOT / "acqs" / "queries" / "dmfo"
 RESULTS_DIR = REPO_ROOT / "validation" / "results"
 
-ACQ_FILE_RE = re.compile(r"^ACQ-(I|II|III|IV)-(\d+)_(.+)\.sparql$")
+ACQ_FILE_RE = re.compile(r"^(ACQ-\d+)_(.+)\.sparql$")
+# Canonical class attribution — single source of truth is acqs/class-of.json.
+CLASS_OF = json.loads((REPO_ROOT / "acqs" / "class-of.json").read_text())
 
 # Axiom triples to strip when --b1 is requested. These match the patterns
 # checked by acqs/queries/conformance/A?.ask.rq.
@@ -155,14 +157,18 @@ B1_STRIP_PATTERNS = [
 
 @dataclass
 class ACQ:
-    cls: str          # "I" / "II" / "III" / "IV"
-    idx: str
+    aid: str          # "ACQ-01" … "ACQ-20"
     name: str
     path: Path
 
     @property
     def full_id(self) -> str:
-        return f"ACQ-{self.cls}-{self.idx}"
+        return self.aid
+
+    @property
+    def cls(self) -> str:
+        """Complexity class from the canonical class-of.json."""
+        return CLASS_OF[self.aid]
 
 
 def discover_acqs() -> list[ACQ]:
@@ -171,7 +177,7 @@ def discover_acqs() -> list[ACQ]:
         m = ACQ_FILE_RE.match(f.name)
         if not m:
             continue
-        items.append(ACQ(cls=m.group(1), idx=m.group(2), name=m.group(3), path=f))
+        items.append(ACQ(aid=m.group(1), name=m.group(2), path=f))
     return items
 
 

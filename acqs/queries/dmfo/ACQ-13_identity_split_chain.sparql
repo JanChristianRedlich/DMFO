@@ -1,0 +1,21 @@
+# ACQ-13  Identity-derivation split chain (Class II)
+# Source: FDA FSMA Rule 204 (transformation CTE), ISO 22005
+# Bridges required: identity-derivation module (PROV wasDerivedFrom +
+#                   wasGeneratedBy chain typed by dmfo:SplitSourceIdentity).
+#                   A2 (dmfo:manifestationOf) is not needed: the query
+#                   relates two TVEs via the derivation edge, without
+#                   accessing a Manifestation of either. Class II after
+#                   the v1.1 IRR revision (see acqs/class-revisions.md).
+# Question: For each successor TVE produced by a splitting activity, what
+#           was the source TVE and via which transformation activity?
+
+PREFIX dmfo: <https://w3id.org/dmfo#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+
+SELECT ?successor ?source ?transformation
+WHERE {
+  ?source     a                 dmfo:SplitSourceIdentity .
+  ?successor  prov:wasDerivedFrom ?source ;
+              prov:wasGeneratedBy ?transformation .
+}
+ORDER BY ?source

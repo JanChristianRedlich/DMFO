@@ -144,27 +144,18 @@ public class JenaBenchmark {
         System.out.println(json.toString());
     }
 
-    /** Map filename like "ACQ-III-04_causal_antecedent.sparql" or
-     *  "acq-12-cco.rq" to a canonical "ACQ-III-04" identifier. */
+    /** Map filename like "ACQ-12_causal_antecedent.sparql" or
+     *  "acq-12-cco.rq" to a canonical "ACQ-12" identifier. */
     private static String aidFor(String filename) {
-        // DMFO-side: ACQ-III-04_causal.sparql
+        // DMFO-side: ACQ-12_causal_antecedent.sparql
         if (filename.startsWith("ACQ-")) {
-            String[] parts = filename.split("-", 3);
-            String idx = parts[2].split("_")[0];
-            return "ACQ-" + parts[1] + "-" + idx;
+            String[] parts = filename.split("_", 2);
+            return parts[0];
         }
-        // B2-CCO-side: acq-12-cco.rq → mapping table
+        // B2-CCO-side: acq-12-cco.rq
         if (filename.startsWith("acq-")) {
             String num = filename.substring(4, 6);
-            int n = Integer.parseInt(num);
-            String[] cls = {"I","I","II","II","II","II","II","II",
-                            "III","III","III","III","III","III","III","III",
-                            "IV","IV","IV","IV"};
-            String[] idx = {"01","02","01","02","03","04","05","06",
-                            "01","02","03","04","05","06","07","08",
-                            "01","02","03","04"};
-            int i = n - 1;
-            return "ACQ-" + cls[i] + "-" + idx[i];
+            return "ACQ-" + num;
         }
         return filename;
     }

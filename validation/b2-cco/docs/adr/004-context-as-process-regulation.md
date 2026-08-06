@@ -54,7 +54,7 @@ The directionality differs from DMFO: where DMFO has
 
 ## Consequence
 
-* **Enables** ACQ-II-05 (situation→regime) with reversed direction:
+* **Enables** ACQ-07 (situation→regime) with reversed direction:
   `?regulation cco:prescribes ?act`.
 * **Blocks** the *multi-regime* semantics natural to DnS: in DnS one
   Situation can be `governedBy` multiple Descriptions, all evaluated
@@ -62,7 +62,7 @@ The directionality differs from DMFO: where DMFO has
   exactly one regulation token; multiple regimes require multiple
   prescribes-relations or multiple regulation tokens, with no
   natural notion of *the same situation under different regimes*.
-  ACQ-III-02 (state→situation→regime) under multi-regime data is
+  ACQ-10 (state→situation→regime) under multi-regime data is
   partially answerable (returns one row per regulation, but lacks
   the "same situation" anchor).
 * **Cost**: each contextual situation requires a class-level

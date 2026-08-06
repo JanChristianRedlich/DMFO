@@ -4,19 +4,37 @@
       "maritime": {
         "I": {
           "n": 2,
-          "median_ms": 2.666
+          "median_ms": 2.314
         },
         "II": {
-          "n": 6,
-          "median_ms": 2.321
+          "n": 7,
+          "median_ms": 1.821
         },
         "III": {
-          "n": 8,
-          "median_ms": 1.506
+          "n": 7,
+          "median_ms": 1.586
         },
         "IV": {
           "n": 4,
-          "median_ms": 1.342
+          "median_ms": 1.467
+        }
+      },
+      "food": {
+        "I": {
+          "n": 2,
+          "median_ms": 2.477
+        },
+        "II": {
+          "n": 7,
+          "median_ms": 1.68
+        },
+        "III": {
+          "n": 7,
+          "median_ms": 1.443
+        },
+        "IV": {
+          "n": 4,
+          "median_ms": 1.239
         }
       }
     },
@@ -24,37 +42,59 @@
       "maritime": {
         "I": {
           "n": 2,
-          "median_ms": 2.527
+          "median_ms": 2.321
         },
         "II": {
-          "n": 6,
-          "median_ms": 1.525
+          "n": 7,
+          "median_ms": 1.281
         },
         "III": {
-          "n": 8,
-          "median_ms": 1.478
+          "n": 7,
+          "median_ms": 1.416
         },
         "IV": {
           "n": 4,
-          "median_ms": 1.589
+          "median_ms": 1.439
+        }
+      },
+      "food": {
+        "I": {
+          "n": 2,
+          "median_ms": 2.753
+        },
+        "II": {
+          "n": 7,
+          "median_ms": 1.308
+        },
+        "III": {
+          "n": 7,
+          "median_ms": 1.364
+        },
+        "IV": {
+          "n": 4,
+          "median_ms": 1.352
         }
       }
     }
   },
   "closure_seconds": {
     "sosa": {
-      "maritime": 0.041
+      "maritime": 0.038,
+      "food": 0.033
     },
     "native": {
-      "maritime": 0.039
+      "maritime": 0.036,
+      "food": 0.03
     }
   },
   "kb_triples_after_closure": {
     "sosa": {
-      "maritime": 689
+      "maritime": 689,
+      "food": 554
     },
     "native": {
-      "maritime": 689
+      "maritime": 689,
+      "food": 554
     }
   }
 }

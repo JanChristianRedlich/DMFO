@@ -58,7 +58,7 @@ vs. DMFO's single-hop:
 ?successor prov:wasDerivedFrom ?source .
 ```
 
-For transitive chains (FSMA-204 KDE/CTE traversal, ACQ-III-08), DMFO
+For transitive chains (FSMA-204 KDE/CTE traversal, ACQ-16), DMFO
 uses the SPARQL property path `prov:wasDerivedFrom+` (one path
 expression on one property). B2-CCO uses the alternating-hop property
 path `(^cco:has_output / cco:has_input)+` — twice as many tokens but
@@ -73,7 +73,7 @@ initial state quality. This is faithful BFO/CCO modelling: the act
 produces all entities that come into existence through it. The
 alternative — splitting the production of the lot from the production
 of its initial quality across two acts — is also CCO-conformant but
-makes ACQ-III-01 (state→activity→agent) require a join through
+makes ACQ-09 (state→activity→agent) require a join through
 `bfo:has_temporal_part` between the two acts. We adopt the
 consolidated form to keep the maritime and food profiles structurally
 parallel and the ACQ catalogue uniformly translatable.
@@ -82,12 +82,12 @@ parallel and the ACQ catalogue uniformly translatable.
 
 | ACQ | DMFO gap | B2-CCO gap |
 |---|---|---|
-| ACQ-IV-01 (evidence gap) | `M_InColdStorage_PROC_B` has no `dmfo:evidencedBy` | `Q_PROC_B_InColdStorage` has no `sosa:hasFeatureOfInterest`-pointing observation |
-| ACQ-IV-02 (causal gap) | `M_InColdStorage_OrphanReceipt` has no `dmfo:stateWasGeneratedBy` | `Q_RAW_ING_OrphanColdStorage` has no act with `cco:has_output` pointing at it |
-| ACQ-IV-03 (id-scheme gap) | TVE has identifier but no `dmfo:identifierScheme` | (semantically shifted: object with no designating ICE — see ADR-001) |
-| ACQ-IV-04 (governance gap) | `Situation_PendingRegime_OrphanReceipt` has no `dmfo:governedBy` | `Pending_OrphanReceipt` act not prescribed by any regulation |
+| ACQ-17 (evidence gap) | `M_InColdStorage_PROC_B` has no `dmfo:evidencedBy` | `Q_PROC_B_InColdStorage` has no `sosa:hasFeatureOfInterest`-pointing observation |
+| ACQ-18 (causal gap) | `M_InColdStorage_OrphanReceipt` has no `dmfo:stateWasGeneratedBy` | `Q_RAW_ING_OrphanColdStorage` has no act with `cco:has_output` pointing at it |
+| ACQ-19 (id-scheme gap) | TVE has identifier but no `dmfo:identifierScheme` | (semantically shifted: object with no designating ICE — see ADR-001) |
+| ACQ-20 (governance gap) | `Situation_PendingRegime_OrphanReceipt` has no `dmfo:governedBy` | `Pending_OrphanReceipt` act not prescribed by any regulation |
 
-ACQ-IV-03 is the only one where the deliberate gap *cannot* be
+ACQ-19 is the only one where the deliberate gap *cannot* be
 mirrored 1:1 — see ADR-001's "scheme is encoded in ICE class, not
 as a separate property" note.
 

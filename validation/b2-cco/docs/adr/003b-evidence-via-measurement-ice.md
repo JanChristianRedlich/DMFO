@@ -44,9 +44,9 @@ of DMFO's `dmfo:evidencedBy : Manifestation → Observation`.
 
 ## Consequence
 
-* **Enables** ACQ-II-03, ACQ-III-03 with a longer SPARQL path:
+* **Enables** ACQ-05, ACQ-11 with a longer SPARQL path:
   `?obs cco:is_about ?q . ?q bfo:inheres_in ?bearer .`
-* **Blocks** the SOSA-specific properties used by ACQ-II-06
+* **Blocks** the SOSA-specific properties used by ACQ-08
   (observation completeness for ISO 8000-61, which expects
   `sosa:phenomenonTime` + `sosa:resultTime`). The CCO Measurement-ICE
   pattern offers no native phenomenonTime/resultTime distinction;
@@ -54,7 +54,7 @@ of DMFO's `dmfo:evidencedBy : Manifestation → Observation`.
   inventing custom date-time properties (which would violate
   Faithful-Translation-Rule F3).
 * **Pure CCO-native expense**: ACQs that DMFO answers with a single
-  bridge become two-hop traversals; ACQ-IV-01 (evidence gap)
+  bridge become two-hop traversals; ACQ-17 (evidence gap)
   remains expressible as `FILTER NOT EXISTS { ?obs cco:is about ?q }`.
 
 ## SPARQL/Turtle illustration

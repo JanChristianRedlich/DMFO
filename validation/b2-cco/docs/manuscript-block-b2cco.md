@@ -81,34 +81,34 @@ scores.
 The decisive Δ between DMFO and B2-CCO/native (**5 ACQs combined**)
 is concentrated in five ACQs, each attributable to a specific ADR:
 
-* **ACQ-II-06** (observation completeness, ADR-003b): ISO 8000-61's
+* **ACQ-08** (observation completeness, ADR-003b): ISO 8000-61's
   bitemporal phenomenon-time / result-time distinction has no native
   Measurement-ICE counterpart in CCO. **Only B2-CCO/native loses
   this**; B2-CCO/sosa retains it via the SOSA borrow.
-* **ACQ-III-02** (state→situation→regime, ADR-004): the
+* **ACQ-10** (state→situation→regime, ADR-004): the
   `dul:Situation includesObject` pattern reifies the contextual
   frame as an information-bearing entity that includes multiple
   state manifestations. CCO's act-as-situation reification
   (`cco:prescribes`) loses this multi-state inclusion and the join
   vacuously empties on realistic ABoxes. Both variants ◑.
-* **ACQ-III-03** (state→evidence→sensor, ADR-003b): SOSA's
+* **ACQ-11** (state→evidence→sensor, ADR-003b): SOSA's
   `madeBySensor` has no CCO analogue (no Sensor concept in CCO 2.0).
   **Only B2-CCO/native loses this**; B2-CCO/sosa retains it.
-* **ACQ-III-04** (qualified causal-information antecedent, ADR-002):
+* **ACQ-12** (qualified causal-information antecedent, ADR-002):
   the strict reading of PROV-O Rec §5.7 (`prov:qualifiedUsage` +
   `prov:hadRole`) requires a typed-role qualification on the
   carrier-flow witness. CCO has no `prov:Role` analogue and no
   qualifying construct over `cco:has_input`. **Both variants lose
   this** — structurally underdetermined under
   Faithful-Translation-Rule F3.
-* **ACQ-IV-03** (identifier-scheme gap, ADR-001): in CCO, the
+* **ACQ-19** (identifier-scheme gap, ADR-001): in CCO, the
   identifier scheme is encoded in the *class* of the identifier
   ICE (`b2mar:BICCode` vs. `b2mar:IMONumber`), not as a separate
   attribute. The DMFO question "identifier without scheme" shifts
   to "object without designating ICE" — a related but distinct
   correctness check.
 
-DMFO's advantage on identity-derivation (ACQ-III-05, ACQ-III-08) is
+DMFO's advantage on identity-derivation (ACQ-13, ACQ-16) is
 **ergonomic, not categorical**: under ADR-006, both B2-CCO variants
 answer both ACQs, but the SPARQL is 2× longer and the property-path
 chain alternates inverse-output / input hops through act tokens.

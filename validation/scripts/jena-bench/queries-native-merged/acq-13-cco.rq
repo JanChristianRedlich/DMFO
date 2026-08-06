@@ -1,4 +1,4 @@
-# ACQ-III-05 (B2-CCO) — Identity-derivation split chain
+# ACQ-13 (B2-CCO) — Identity-derivation split chain
 # Classification: (b) translatable with modelling rework — under ADR-006.
 # DMFO uses dmfo:SplitSourceIdentity + prov:wasDerivedFrom; B2-CCO
 # uses an Act-mediated input/output join through cco:Act tokens.

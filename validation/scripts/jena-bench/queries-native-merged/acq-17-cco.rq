@@ -1,4 +1,4 @@
-# ACQ-IV-01 (B2-CCO strict native — no SOSA) — Evidence gap
+# ACQ-17 (B2-CCO strict native — no SOSA) — Evidence gap
 # Classification: (b) translatable with rework. Substitute
 # NOT EXISTS sosa:hasFeatureOfInterest with NOT EXISTS cco:is_about.
 

@@ -21,7 +21,7 @@ to model transformation-intensive contexts where entity identity is
 
 CCO 2.0 has **no PROV-O integration** and **no direct
 successor-to-source derivation property**. ADR-001 + ADR-002 had
-classified ACQ-III-05 and ACQ-III-08 as **(d) not meaningfully
+classified ACQ-13 and ACQ-16 as **(d) not meaningfully
 translatable** under maritime, where the question of derivation does
 not arise. The food profile (Instantiation II) re-opens the question:
 splitting and merging are first-class operations, and a CCO-faithful
@@ -100,9 +100,9 @@ WHERE {
 
 ## Consequence
 
-* **Re-classifies ACQ-III-05** from (d) to **(b)** translatable with
+* **Re-classifies ACQ-13** from (d) to **(b)** translatable with
   modelling rework. The two-hop join works; verbose but faithful.
-* **Re-classifies ACQ-III-08** from (d) to **(b)** with a
+* **Re-classifies ACQ-16** from (d) to **(b)** with a
   property-path query that hops through act tokens. The chain is
   longer (each derivation step requires an act) but expressible.
 * **Cost vs. DMFO**: DMFO's `prov:wasDerivedFrom+` is a single
@@ -157,8 +157,8 @@ WHERE {
 
 ## Reading guide for the manuscript
 
-The B2-CCO food score *with ADR-006* answers ACQ-III-05 and
-ACQ-III-08 — earlier reported as (d) under maritime. The
+The B2-CCO food score *with ADR-006* answers ACQ-13 and
+ACQ-16 — earlier reported as (d) under maritime. The
 re-classification is **not** post-hoc tuning: ADR-006 is a documented
 standard CCO pattern that simply was not exercised by maritime data.
 This is exactly the case Faithful-Translation-Rule F1 anticipates:

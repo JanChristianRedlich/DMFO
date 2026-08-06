@@ -2,7 +2,7 @@
 # Run B2-CCO ACQs against maritime + food KBs in two variants:
 #   sosa-coimport  (default; ADR-003a — uses SOSA Observation properties)
 #   strict-native  (ADR-003b — no SOSA; only cco:Measurement ICE +
-#                   cco:is_about; ACQ-II-06 + ACQ-III-03 become (d))
+#                   cco:is_about; ACQ-08 + ACQ-11 become (d))
 #
 # Usage:
 #   bash validation/scripts/b2cco-run-acqs.sh                       # both profiles, both variants
@@ -39,26 +39,26 @@ QUERIES_NATIVE_DIR = REPO_ROOT / 'acqs' / 'queries' / 'b2-cco-native'
 #   sosa:    II-03=a, II-06=a, III-03=a, IV-01=a
 #   native:  II-03=b, II-06=d, III-03=d, IV-01=b
 META_BASE = {
-    'acq-01': ('ACQ-I-01',   'I',   'b',   'ADR-001'),
-    'acq-02': ('ACQ-I-02',   'I',   'b',   'ADR-001+003a'),
-    'acq-03': ('ACQ-II-01',  'II',  'b',   'ADR-001'),
-    'acq-04': ('ACQ-II-02',  'II',  'a',   'ADR-002'),
-    'acq-05': ('ACQ-II-03',  'II',  None,  None),    # variant-dependent
-    'acq-06': ('ACQ-II-04',  'II',  'b',   'ADR-005'),
-    'acq-07': ('ACQ-II-05',  'II',  'b',   'ADR-004'),
-    'acq-08': ('ACQ-II-06',  'II',  None,  None),    # variant-dependent
-    'acq-09': ('ACQ-III-01', 'III', 'b',   'ADR-001+002'),
-    'acq-10': ('ACQ-III-02', 'III', 'b/c', 'ADR-004'),
-    'acq-11': ('ACQ-III-03', 'III', None,  None),    # variant-dependent
-    'acq-12': ('ACQ-III-04', 'III', 'd',   'ADR-002 (no PROV-O qualified usage / hadRole in CCO)'),
-    'acq-13': ('ACQ-III-05', 'III', 'b',   'ADR-006 (act-mediated)'),
-    'acq-14': ('ACQ-III-06', 'III', 'b',   'ADR-004+005'),
-    'acq-15': ('ACQ-III-07', 'III', 'b',   'ADR-002+005'),
-    'acq-16': ('ACQ-III-08', 'III', 'b',   'ADR-006 (transitive Act-chain)'),
-    'acq-17': ('ACQ-IV-01',  'IV',  None,  None),    # variant-dependent
-    'acq-18': ('ACQ-IV-02',  'IV',  'a',   'ADR-002'),
-    'acq-19': ('ACQ-IV-03',  'IV',  'c',   'ADR-001 (scheme shift)'),
-    'acq-20': ('ACQ-IV-04',  'IV',  'b',   'ADR-004'),
+    'acq-01': ('ACQ-01',   'I',   'b',   'ADR-001'),
+    'acq-02': ('ACQ-02',   'I',   'b',   'ADR-001+003a'),
+    'acq-03': ('ACQ-03',  'II',  'b',   'ADR-001'),
+    'acq-04': ('ACQ-04',  'II',  'a',   'ADR-002'),
+    'acq-05': ('ACQ-05',  'II',  None,  None),    # variant-dependent
+    'acq-06': ('ACQ-06',  'II',  'b',   'ADR-005'),
+    'acq-07': ('ACQ-07',  'II',  'b',   'ADR-004'),
+    'acq-08': ('ACQ-08',  'II',  None,  None),    # variant-dependent
+    'acq-09': ('ACQ-09', 'III', 'b',   'ADR-001+002'),
+    'acq-10': ('ACQ-10', 'III', 'b/c', 'ADR-004'),
+    'acq-11': ('ACQ-11', 'III', None,  None),    # variant-dependent
+    'acq-12': ('ACQ-12', 'III', 'd',   'ADR-002 (no PROV-O qualified usage / hadRole in CCO)'),
+    'acq-13': ('ACQ-13', 'II',  'b',   'ADR-006 (act-mediated)'),
+    'acq-14': ('ACQ-14', 'III', 'b',   'ADR-004+005'),
+    'acq-15': ('ACQ-15', 'III', 'b',   'ADR-002+005'),
+    'acq-16': ('ACQ-16', 'III', 'b',   'ADR-006 (transitive Act-chain)'),
+    'acq-17': ('ACQ-17',  'IV',  None,  None),    # variant-dependent
+    'acq-18': ('ACQ-18',  'IV',  'a',   'ADR-002'),
+    'acq-19': ('ACQ-19',  'IV',  'c',   'ADR-001 (scheme shift)'),
+    'acq-20': ('ACQ-20',  'IV',  'b',   'ADR-004'),
 }
 VARIANT_OVERRIDES = {
     'sosa': {
@@ -290,7 +290,7 @@ agg_path.write_text(json.dumps(overall, indent=2))
 import csv
 for v in variants:
     for p in profiles:
-        dmfo_path = Path('..') / 'validation' / 'results' / f'queries_{p}.json'
+        dmfo_path = REPO_ROOT / 'validation' / 'results' / f'queries_{p}.json'
         if not dmfo_path.exists():
             continue
         dmfo = json.load(open(dmfo_path))

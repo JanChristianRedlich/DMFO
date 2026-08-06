@@ -50,7 +50,7 @@ beyond what CCO already declares (Faithful-Translation-Rule F3).
 
 ## Consequence
 
-* **Enables** ACQ-II-02 (state→activity), ACQ-III-01
+* **Enables** ACQ-04 (state→activity), ACQ-09
   (state→activity→agent) via the `cco:has output` / `cco:has agent`
   chain.
 * **Cost** vs. DMFO: each State → Activity link traverses `bfo:Quality`
@@ -60,7 +60,7 @@ beyond what CCO already declares (Faithful-Translation-Rule F3).
   antecedents between activities — CCO has `bfo:precedes` for
   temporal ordering but not a typed causal-information link. Under
   the strict reading of PROV-O Rec §5.7 (qualified usage with typed
-  `prov:hadRole`), ACQ-III-04 is **structurally underdetermined (d)**
+  `prov:hadRole`), ACQ-12 is **structurally underdetermined (d)**
   in B2-CCO: the entity-flow witness via `cco:has_input` /
   `cco:has_output` can be reconstructed, but CCO has no analogue of
   `prov:Role` and no qualifying construct over `cco:has_input` to

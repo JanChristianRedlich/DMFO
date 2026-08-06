@@ -66,9 +66,9 @@ DMFO_QUERIES = {f'ACQ-{f.name.split("-")[1]}-{f.name.split("-")[2].split("_")[0]
 B2_BY_KEY = {f.stem.rsplit('-', 1)[0]: f for f in (REPO/'acqs'/'queries'/'b2-cco-sosa').glob('acq-*.rq')}
 B2_NATIVE_BY_KEY = {f.stem.rsplit('-cco-', 1)[0]: f for f in (REPO/'acqs'/'queries'/'b2-cco-native').glob('acq-*.rq')}
 KEY_TO_ID = {f'acq-{i:02d}': aid for i, aid in enumerate(
-    'ACQ-I-01 ACQ-I-02 ACQ-II-01 ACQ-II-02 ACQ-II-03 ACQ-II-04 ACQ-II-05 ACQ-II-06 '
-    'ACQ-III-01 ACQ-III-02 ACQ-III-03 ACQ-III-04 ACQ-III-05 ACQ-III-06 ACQ-III-07 '
-    'ACQ-III-08 ACQ-IV-01 ACQ-IV-02 ACQ-IV-03 ACQ-IV-04'.split(), start=1)}
+    'ACQ-01 ACQ-02 ACQ-03 ACQ-04 ACQ-05 ACQ-06 ACQ-07 ACQ-08 '
+    'ACQ-09 ACQ-10 ACQ-11 ACQ-12 ACQ-13 ACQ-14 ACQ-15 '
+    'ACQ-16 ACQ-17 ACQ-18 ACQ-19 ACQ-20'.split(), start=1)}
 
 def load(files):
     g = Graph()

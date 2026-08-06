@@ -1,4 +1,4 @@
-# ACQ-II-04 (B2-CCO) — Situation → zone (act located in site)
+# ACQ-06 (B2-CCO) — Situation → zone (act located in site)
 # Classification: (b) — Situation reified as Act per ADR-004.
 
 PREFIX cco:  <https://www.commoncoreontologies.org/>

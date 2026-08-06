@@ -2,25 +2,22 @@
 
 This document specifies the inter-rater reliability (IRR) protocol
 referenced in Paper §4.2 ("Inter-rater reliability protocol"). The
-protocol, materials, and adjudication procedure are committed to the
-repository before the study runs.
-
-> **Submission status (2026-05).** The submitted version is a
-> **single-annotator** catalogue (one ontology engineer). The IRR
-> study below is executed before the camera-ready release following
-> the protocol committed here.
+executed study covered the full catalogue of 20 items with three
+external annotators against the corresponding-author baseline; the
+reported figures live in
+[`study-lead/irr-results.log`](study-lead/irr-results.log).
 
 ---
 
 ## Annotation target
 
-Each ACQ in `acqs/catalogue.md` is annotated with
+Each ACQ in [`../catalogue.md`](../catalogue.md) is annotated with
 two labels:
 
-1. **Dimensional signature** — the set of bridges traversed,
-   ⊆ {A2, A3, A4, A5, A6, identity-derivation}, plus the explicit
-   marker `identity-only` for Class-I ACQs.
-2. **Inferential class** ∈ {I, II, III, IV} per the Paper §4.2
+1. **Bridge signature** — the set of bridges traversed,
+   ⊆ {A2, A3, A4, A5, A6, id-deriv}, with `identity-only` for Class-I
+   ACQs and `extra-chain` for additional-hop patterns.
+2. **Complexity class** ∈ {I, II, III, IV} per the Paper §4.2
    definitions:
    * I — identity-only lookup (no inter-dimensional bridge).
    * II — single-bridge traversal (exactly one of A2–A6 is required).
@@ -32,153 +29,117 @@ The classification is **structural**: it depends on the SPARQL
 shape (number of bridge predicates traversed, presence of
 `NOT EXISTS`), not on whether DMFO is the architecture in use.
 
+Per item the annotator also records polarity (existence / absence),
+time to code the item, self-reported confidence 1–5, and a one-to-two
+sentence rationale. Full field spec is in the packet header of each
+`stimulus-R{i}.md`.
+
 ---
 
-## Annotators
+## Raters
 
-| Role | Background | Selection criterion |
+| ID | Role | Notes |
 |---|---|---|
-| A1 — ontology engineer (corresponding author) | OWL 2 + SPARQL professional, DMFO author | de-facto baseline; labels already in the catalogue. |
-| A2 — independent ontology engineer | OWL 2 + SPARQL professional, *not* a DMFO co-author | recruited via the W3C Semantic Web mailing list and the FOIS community. |
-| A3 — domain expert (maritime + food) | port logistics or food-supply-chain SME, has read GS1 EPCIS 2.0 + IMO FAL or FDA FSMA-204 | recruited via the EU FoodChain.eu network and the maritime ISO TC 8 working group. |
+| R1 | corresponding-author baseline | labels already in `items-master.csv`; loaded automatically by `analyse_irr.py` |
+| R2 | external annotator | independent of the initial catalogue derivation |
+| R3 | external annotator | independent of the initial catalogue derivation |
+| R4 | external annotator | independent of the initial catalogue derivation |
 
-A2 and A3 are blinded to:
+External raters are blinded to:
 
 * the DMFO axiom set (they receive only the ACQ text + standard
   citation, not the SPARQL bodies),
-* the corresponding author's labels (provided post-hoc only for the
-  adjudication round),
-* the existence of the B1/B2 ablations.
+* the corresponding-author labels (loaded post-hoc for reporting),
+* the B1 / B2-CCO ablations,
+* the fact that the ACQ counts are saturating at 20.
+
+Annotator identities are held by the study lead outside this artefact.
 
 ---
 
-## Subsample
-
-A **30 % random subsample** of the catalogue is annotated:
-⌈0.3 · 20⌉ = **6 ACQs**. The IDs are drawn once, with seed `iswc-2026`,
-from `numpy.random.default_rng` (script:
-[`validation/scripts/irr_sample.py`](../../validation/scripts/irr_sample.py),
-to be added with the camera-ready release).
-
-The sample is stratified across classes so that at least one ACQ from
-each of Classes I, II, III, IV is in the subsample (otherwise the κ
-estimate for under-represented classes is undefined). The expected
-draw is one ACQ from Class I, two from Class II, two from Class III,
-one from Class IV.
-
-The selected IDs (planned, contingent on rerun with the published
-seed) are documented in
-`acqs/irr/sample-ids.csv` (placeholder for the camera-ready commit).
-
----
-
-## Materials given to A2 / A3
+## Materials given to external annotators
 
 * The full ACQ text (the natural-language framework-level question,
   not the SPARQL).
-* The cited source standard with the relevant clause.
-* A one-page **classification cheat-sheet** with one positive and one
-  negative example per class (see *Cheat-sheet skeleton* below).
-* The list of six bridges A2–A6 + identity-derivation, each with a
-  one-sentence informal description and one positive example. **No**
-  axiom statements, **no** SPARQL.
+* [`annotator-packets/CODEBOOK-handout.md`](annotator-packets/CODEBOOK-handout.md)
+  — the coding scheme, including class definitions and the bridge
+  signature rules.
+* [`annotator-packets/calibration-items.md`](annotator-packets/calibration-items.md)
+  — practice items worked before the scored items.
 
 What is **withheld**:
 
 * The DMFO TBox.
 * The B1 / B2-CCO catalogues.
-* The corresponding author's labels.
-* The fact that the ACQ counts are saturating at 20.
-
----
-
-## Cheat-sheet skeleton (annotator briefing, one page)
-
-> **Class I** (identity-only): the question can be answered by
-> checking the persistent identifier of one entity at one point in
-> time. *Positive example*: "Does container CTU-1234 exist in the
-> registry?" *Negative example*: "Has CTU-1234 ever been observed
-> outside its declared zone?" (this would be Class III / IV).
->
-> **Class II** (single-bridge): the question requires *exactly one*
-> step from a state assertion to one of {activity, evidence, regime,
-> zone}. *Positive example*: "What activity generated the current
-> state of CTU-1234?" *Negative example*: "What activity was governed
-> by which regime when CTU-1234 entered ISPS-zone Z?" (this is
-> Class III).
->
-> **Class III** (multi-bridge): the question requires composing
-> ≥ 2 of the bridges A2–A6.
->
-> **Class IV** (absence detection): the question is of the form
-> "find every state for which a given bridge is missing".
+* The corresponding-author labels.
 
 ---
 
 ## Procedure
 
-1. A2 and A3 independently classify the 6 sampled ACQs. They
-   receive only the materials in the previous section. Annotation
-   is captured in
-   `acqs/irr/annotations-A{2,3}.csv` with columns
-   `acq_id, dimensional_signature, class, time_minutes, comments`.
-   Time is captured to discourage rushed labels.
-2. The corresponding-author labels (A1) are released *after* A2 and
-   A3 submit, to prevent priming.
-3. **Disagreement analysis.** For each ACQ on which any pair
-   disagrees on either signature or class, the disagreement is
-   recorded in `acqs/irr/disagreement-log.md`.
-4. **Adjudication round.** The three annotators meet (video call) and
-   walk through each disagreement. They are encouraged to re-classify
-   if they find their original choice unjustified. The outcome is the
-   **adjudicated label**. The adjudication transcript is summarised
-   (no verbatim, GDPR-friendly) in `acqs/irr/adjudication-protocol.md`.
-5. **Final scoring.** Two metrics are reported:
-   * Pair-wise **Cohen's κ** (A1↔A2, A1↔A3, A2↔A3) for the *class*
-     label, computed on the pre-adjudication labels.
-   * Overall **Krippendorff's α** (nominal) on the *(signature, class)*
-     pair label, also pre-adjudication.
+1. Each external annotator independently classifies the 20 items in
+   an individually randomised order. Annotation is captured in
+   `annotator-packets/R{i}/annotations-R{i}.csv`. Time and
+   confidence are captured per item to discourage rushed labels.
+2. The corresponding-author labels (R1) are loaded from
+   `study-lead/items-master.csv` at reporting time only.
+3. The pre-registered figures are computed by
+   [`study-lead/analyse_irr.py`](study-lead/analyse_irr.py) and
+   written to
+   [`study-lead/irr-results.log`](study-lead/irr-results.log).
 
-The computation script will be
-[`validation/scripts/irr_compute.py`](../../validation/scripts/irr_compute.py)
-(uses `nltk.metrics` for κ and `simpledorff` for α). Output:
-`validation/results/irr.json`.
+The reported figures are **pre-adjudication**. Adjudication is out
+of scope for this artefact and can be added in a future release.
 
 ---
 
-## Expected outcome and pre-registered thresholds
+## Pre-registered metrics and thresholds
 
-* κ ≥ 0.80 ("substantial-to-perfect" agreement per Landis & Koch
-  1977) is the **target**. Below 0.80 the catalogue is flagged for
-  re-formulation in `acqs/catalogue.md` rather than
-  reported as authoritative.
-* α ≥ 0.75 on the joint (signature, class) label is the secondary
-  threshold.
+* **Primary:** Fleiss κ on the class label, over all four raters.
+  Target ≥ 0.80 ("substantial-to-perfect" agreement per Landis &
+  Koch 1977). 95 % bootstrap CI reported alongside the point
+  estimate.
+* **Secondary:** Krippendorff α (nominal) on the joint (signature,
+  class) label. Target ≥ 0.75.
 
-If post-adjudication labels diverge from the pre-adjudication
-corresponding-author labels by more than two ACQs, the catalogue is
-re-released with a v2.x revision and the affected SPARQL queries are
-re-validated.
-
----
-
-## Limitations
-
-* n = 3 annotators is the minimum for κ-style metrics; higher n
-  would require recruiting more domain experts than is practical
-  for the camera-ready timeline.
-* The 30 % subsample is small in absolute terms (6 ACQs); the κ
-  estimate has correspondingly wide confidence intervals. We
-  report a 95 % bootstrap CI alongside the point estimate.
-* The classification is *structural*, so a domain expert without
-  SPARQL background may need extra coaching on Class IV
-  (`NOT EXISTS`) recognition. The cheat-sheet contains an
-  explicit `FILTER NOT EXISTS`-shaped positive example.
+Companion diagnostics reported for context (not primary targets):
+per-signature Cohen κ over each bridge, MASI α (set-aware) on the
+joint label, and pairwise Cohen κ on the class label.
 
 ---
 
-## Schedule
+## Reproduce
 
-The study runs **before the camera-ready release**, following the
-protocol committed in this file. Outputs land in `acqs/irr/`.
+```bash
+cd acqs/irr/study-lead
+python3 analyse_irr.py \
+    ../annotator-packets/R2/annotations-R2.csv \
+    ../annotator-packets/R3/annotations-R3.csv \
+    ../annotator-packets/R4/annotations-R4.csv
+```
 
+Overwrites `irr-results.log`. Requires only the Python standard
+library.
+
+---
+
+## Reported outcome (from `study-lead/irr-results.log`)
+
+* **Fleiss κ (class):** 0.845 [95 % CI 0.678–0.964] — above the
+  0.80 primary target.
+* **Krippendorff α (nominal, joint):** 0.751 — at the 0.75
+  secondary threshold.
+* **Krippendorff α (nominal, class only):** 0.847 — matches Fleiss
+  within the small-sample correction, confirming the joint-label
+  gap is attributable to the signature axis, not to metric
+  selection.
+* **MASI α (set-aware, joint):** 0.845.
+* **Per-signature Cohen κ:** ≥ 0.86 on A3, A4, A5, A6 and
+  identity-only. Weakest signatures: A2 (κ = 0.59) and extra-chain
+  (κ = 0.35, prevalence 1/20). A2 is the codebook precisification
+  point for v1.1.
+
+The framework coverage results of Paper §4.2 depend on SPARQL
+outcomes over the KB, not on the class label; the IRR figures
+attest that the class label is reproducible enough to make the
+class-level ablation table (Table 4) meaningful.

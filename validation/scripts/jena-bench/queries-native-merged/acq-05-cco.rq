@@ -1,4 +1,4 @@
-# ACQ-II-03 (B2-CCO strict native — no SOSA) — State → evidence
+# ACQ-05 (B2-CCO strict native — no SOSA) — State → evidence
 # Classification: (b) translatable with rework, semantics degraded.
 # Substitutes cco:Measurement ICE + cco:is_about for the SOSA path.
 # Phenomenon-time / result-time / sensor annotations are NOT

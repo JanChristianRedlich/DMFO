@@ -51,8 +51,8 @@ situation→institutional-zone link is `bfo:located in`.
 
 ## Consequence
 
-* **Enables** ACQ-II-04 (situation→zone) via plain `bfo:located in`.
-* **Blocks** ACQ-III-06 (customs consistency over zones+regimes)
+* **Enables** ACQ-06 (situation→zone) via plain `bfo:located in`.
+* **Blocks** ACQ-14 (customs consistency over zones+regimes)
   *partially*: the query can join via `bfo:located in` but loses the
   GeoSPARQL `sfWithin` transitive-spatial-containment that DMFO
   uses to find regulated zones containing the activity zone.

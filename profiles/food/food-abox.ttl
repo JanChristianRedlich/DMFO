@@ -177,7 +177,7 @@ ex:M_Shipped_FINAL  a food:Shipped ;
     dmfo:stateWasGeneratedBy  ex:Handover_FAC_to_DC ;
     dmfo:manifestationTimestamp "2026-04-14T16:30:00Z"^^xsd:dateTimeStamp .
 
-# Deliberate causal gap (ACQ-IV-02): a manifestation observed in cold
+# Deliberate causal gap (ACQ-18): a manifestation observed in cold
 # storage without an attributable generating activity. Used to test the
 # absence-detection ACQ class.
 ex:M_InColdStorage_OrphanReceipt  a food:InColdStorage ;
@@ -201,9 +201,9 @@ ex:Situation_Recall_PROC_B    a food:RecallSituation ;
     dmfo:situatedAt         ex:Facility_Bonn ;
     rdfs:comment "Recall situation triggered by missing temperature observations on PROC_B."@en .
 
-# Deliberate governance gap (ACQ-IV-04): a regulatory situation whose
+# Deliberate governance gap (ACQ-20): a regulatory situation whose
 # governing regime is not yet declared (regime adjudication pending).
 ex:Situation_PendingRegime_OrphanReceipt  a food:RegulatorySituation ;
     dul:includesObject  ex:M_InColdStorage_OrphanReceipt ;
     dmfo:situatedAt         ex:Facility_Bonn ;
-    rdfs:comment "Regulatory situation with no declared regime — used by ACQ-IV-04 absence detection."@en .
+    rdfs:comment "Regulatory situation with no declared regime — used by ACQ-20 absence detection."@en .

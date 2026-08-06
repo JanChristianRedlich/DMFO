@@ -3,7 +3,7 @@
     "profile": "maritime",
     "variant": "sosa",
     "kb_triples": 689,
-    "closure_seconds": 0.041,
+    "closure_seconds": 0.038,
     "score": "17/20",
     "by_class": {
       "I": {
@@ -11,12 +11,12 @@
         "answerable": 2
       },
       "II": {
-        "total": 6,
-        "answerable": 6
+        "total": 7,
+        "answerable": 7
       },
       "III": {
-        "total": 8,
-        "answerable": 6
+        "total": 7,
+        "answerable": 5
       },
       "IV": {
         "total": 4,
@@ -33,25 +33,25 @@
     "per_class_perf": {
       "I": {
         "n": 2,
-        "median_ms": 2.666
+        "median_ms": 2.314
       },
       "II": {
-        "n": 6,
-        "median_ms": 2.321
+        "n": 7,
+        "median_ms": 1.821
       },
       "III": {
-        "n": 8,
-        "median_ms": 1.506
+        "n": 7,
+        "median_ms": 1.586
       },
       "IV": {
         "n": 4,
-        "median_ms": 1.342
+        "median_ms": 1.467
       }
     }
   },
   "acqs": [
     {
-      "id": "ACQ-I-01",
+      "id": "ACQ-01",
       "class": "I",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-01-cco.rq",
       "classification": "b",
@@ -59,10 +59,10 @@
       "result_rows": 48,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 2.663
+      "median_ms": 2.387
     },
     {
-      "id": "ACQ-I-02",
+      "id": "ACQ-02",
       "class": "I",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-02-cco.rq",
       "classification": "b",
@@ -70,10 +70,10 @@
       "result_rows": 9,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 2.669
+      "median_ms": 2.241
     },
     {
-      "id": "ACQ-II-01",
+      "id": "ACQ-03",
       "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-03-cco.rq",
       "classification": "b",
@@ -81,10 +81,10 @@
       "result_rows": 36,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 3.029
+      "median_ms": 2.793
     },
     {
-      "id": "ACQ-II-02",
+      "id": "ACQ-04",
       "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-04-cco.rq",
       "classification": "a",
@@ -92,10 +92,10 @@
       "result_rows": 33,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 2.705
+      "median_ms": 2.939
     },
     {
-      "id": "ACQ-II-03",
+      "id": "ACQ-05",
       "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-05-cco.rq",
       "classification": "a",
@@ -103,10 +103,10 @@
       "result_rows": 3,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 2.015
+      "median_ms": 1.821
     },
     {
-      "id": "ACQ-II-04",
+      "id": "ACQ-06",
       "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-06-cco.rq",
       "classification": "b",
@@ -114,10 +114,10 @@
       "result_rows": 9,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.418
+      "median_ms": 1.386
     },
     {
-      "id": "ACQ-II-05",
+      "id": "ACQ-07",
       "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-07-cco.rq",
       "classification": "b",
@@ -125,10 +125,10 @@
       "result_rows": 2,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.273
+      "median_ms": 1.203
     },
     {
-      "id": "ACQ-II-06",
+      "id": "ACQ-08",
       "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-08-cco.rq",
       "classification": "a",
@@ -136,10 +136,10 @@
       "result_rows": 3,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 2.627
+      "median_ms": 2.641
     },
     {
-      "id": "ACQ-III-01",
+      "id": "ACQ-09",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-09-cco.rq",
       "classification": "b",
@@ -147,10 +147,10 @@
       "result_rows": 6,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.464
+      "median_ms": 1.586
     },
     {
-      "id": "ACQ-III-02",
+      "id": "ACQ-10",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-10-cco.rq",
       "classification": "b/c",
@@ -158,10 +158,10 @@
       "result_rows": 0,
       "status": "\u25d1",
       "answerable": false,
-      "median_ms": 1.462
+      "median_ms": 1.547
     },
     {
-      "id": "ACQ-III-03",
+      "id": "ACQ-11",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-11-cco.rq",
       "classification": "a",
@@ -169,10 +169,10 @@
       "result_rows": 2,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.631
+      "median_ms": 1.466
     },
     {
-      "id": "ACQ-III-04",
+      "id": "ACQ-12",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-12-cco.rq",
       "classification": "d",
@@ -180,21 +180,21 @@
       "result_rows": 0,
       "status": "\u2717",
       "answerable": false,
-      "median_ms": 2.476
+      "median_ms": 2.536
     },
     {
-      "id": "ACQ-III-05",
-      "class": "III",
+      "id": "ACQ-13",
+      "class": "II",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-13-cco.rq",
       "classification": "b",
       "diagnosis_adr": "ADR-006 (act-mediated)",
       "result_rows": 6,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.449
+      "median_ms": 1.612
     },
     {
-      "id": "ACQ-III-06",
+      "id": "ACQ-14",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-14-cco.rq",
       "classification": "b",
@@ -202,10 +202,10 @@
       "result_rows": 2,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.336
+      "median_ms": 1.354
     },
     {
-      "id": "ACQ-III-07",
+      "id": "ACQ-15",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-15-cco.rq",
       "classification": "b",
@@ -213,10 +213,10 @@
       "result_rows": 6,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.548
+      "median_ms": 1.643
     },
     {
-      "id": "ACQ-III-08",
+      "id": "ACQ-16",
       "class": "III",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-16-cco.rq",
       "classification": "b",
@@ -224,10 +224,10 @@
       "result_rows": 6,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.703
+      "median_ms": 1.726
     },
     {
-      "id": "ACQ-IV-01",
+      "id": "ACQ-17",
       "class": "IV",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-17-cco.rq",
       "classification": "a",
@@ -235,10 +235,10 @@
       "result_rows": 6,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.33
+      "median_ms": 1.412
     },
     {
-      "id": "ACQ-IV-02",
+      "id": "ACQ-18",
       "class": "IV",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-18-cco.rq",
       "classification": "a",
@@ -246,10 +246,10 @@
       "result_rows": 3,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.3
+      "median_ms": 1.481
     },
     {
-      "id": "ACQ-IV-03",
+      "id": "ACQ-19",
       "class": "IV",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-19-cco.rq",
       "classification": "c",
@@ -257,10 +257,10 @@
       "result_rows": 0,
       "status": "\u25d1",
       "answerable": false,
-      "median_ms": 2.05
+      "median_ms": 2.588
     },
     {
-      "id": "ACQ-IV-04",
+      "id": "ACQ-20",
       "class": "IV",
       "cco_query": "acqs/queries/b2-cco-sosa/acq-20-cco.rq",
       "classification": "b",
@@ -268,7 +268,7 @@
       "result_rows": 5,
       "status": "\u2713",
       "answerable": true,
-      "median_ms": 1.354
+      "median_ms": 1.452
     }
   ]
 }

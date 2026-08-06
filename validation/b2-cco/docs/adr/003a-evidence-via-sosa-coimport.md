@@ -48,7 +48,7 @@ the bearer at a time" without inventing a typed bridge.
 
 ## Consequence
 
-* **Enables** ACQ-II-03 (state→evidence), ACQ-III-03
+* **Enables** ACQ-05 (state→evidence), ACQ-11
   (state→evidence→sensor) via the SOSA path.
 * **Acknowledged drawback**: this variant *is* a partial reproduction
   of DMFO (A3) without the typed sub-property. It demonstrates that

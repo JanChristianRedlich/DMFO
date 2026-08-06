@@ -217,19 +217,18 @@ All DMFO conservativity arguments are bound to these specific import
 versions. Any future re-issuance must re-run `locality_check.py` and
 update this manifest.
 
-| Vocabulary | Canonical IRI | Version | Local file | SHA-256 (pinned for camera-ready) |
-|---|---|---|---|---|
-| PROV-O | `http://www.w3.org/ns/prov-o` | 2013-04-30 (W3C Recommendation) | `ontology/imports/prov-o.ttl` | `<filled by fetch_imports.sh>` |
-| SOSA | `http://www.w3.org/ns/sosa/` | 2017-10-19 (W3C Recommendation) | `ontology/imports/sosa.ttl` | `<filled by fetch_imports.sh>` |
-| SSN | `http://www.w3.org/ns/ssn/` | 2017-10-19 (W3C Recommendation) | `ontology/imports/ssn.ttl` | `<filled by fetch_imports.sh>` |
-| DUL/DnS | `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl` | 3.36 (LOA stable release) | `ontology/imports/dul.owl` | `<filled by fetch_imports.sh>` |
-| GeoSPARQL | `http://www.opengis.net/ont/geosparql` | 1.1 (OGC standard 22-047r1) | `ontology/imports/geosparql.ttl` | `<filled by fetch_imports.sh>` |
-| OWL-Time | `http://www.w3.org/2006/time` | 2022-11-15 (W3C Recommendation revision) | `ontology/imports/time.ttl` | `<filled by fetch_imports.sh>` |
+| Vocabulary | Canonical IRI | Version | Local file |
+|---|---|---|---|
+| PROV-O | `http://www.w3.org/ns/prov-o` | 2013-04-30 (W3C Recommendation) | `ontology/imports/prov-o.ttl` |
+| SOSA | `http://www.w3.org/ns/sosa/` | 2017-10-19 (W3C Recommendation) | `ontology/imports/sosa.ttl` |
+| SSN | `http://www.w3.org/ns/ssn/` | 2017-10-19 (W3C Recommendation) | `ontology/imports/ssn.ttl` |
+| DUL/DnS | `http://www.ontologydesignpatterns.org/ont/dul/DUL.owl` | 3.36 (LOA stable release) | `ontology/imports/dul.owl` |
+| GeoSPARQL | `http://www.opengis.net/ont/geosparql` | 1.1 (OGC standard 22-047r1) | `ontology/imports/geosparql.ttl` |
+| OWL-Time | `http://www.w3.org/2006/time` | 2022-11-15 (W3C Recommendation revision) | `ontology/imports/time.ttl` |
 
-The SHA-256 column is populated by
+Local copies are fetched by
 [`validation/scripts/fetch_imports.sh`](../validation/scripts/fetch_imports.sh)
-on each run; the camera-ready release will commit the hash table to
-`ontology/imports/SHA256SUMS`.
+on demand at the URLs and versions listed above.
 
 ## Cross-reference to paper
 

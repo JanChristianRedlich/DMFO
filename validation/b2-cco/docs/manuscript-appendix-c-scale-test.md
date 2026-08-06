@@ -97,7 +97,7 @@ The decisive factor is **total query time across the catalogue**:
 | RDFS   | 2.5 s | **12.2 s** | 4.9× B2-CCO slower |
 
 B2-CCO/native exhibits **super-linear query growth** driven by
-**ACQ-IV-03**, which under Faithful-Translation-Rule F3 must walk
+**ACQ-19**, which under Faithful-Translation-Rule F3 must walk
 the BFO continuant hierarchy via SPARQL property paths
 (`?cls rdfs:subClassOf*/rdfs:subClassOf* bfo:object`). At N=500 the
 maritime ABox carries hundreds of `b2mar:BICCode` ICEs, hundreds of
@@ -105,7 +105,7 @@ maritime ABox carries hundreds of `b2mar:BICCode` ICEs, hundreds of
 sub-class instances; the property-path expansion over this expanded
 hierarchy explodes the answer space.
 
-DMFO's equivalent ACQ-IV-03 query uses the typed datatype property
+DMFO's equivalent ACQ-19 query uses the typed datatype property
 `dmfo:identifierScheme` directly — a single triple-pattern lookup
 that scales linearly with the number of TVE individuals. **The
 typed-bridge architecture trades closure-expansion cost (paid once)
@@ -113,7 +113,7 @@ for cheaper SPARQL execution on each query (paid per-batch).**
 
 ## Methodological note: this is not query-engineering
 
-The B2-CCO/native ACQ-IV-03 query design is **forced** by the
+The B2-CCO/native ACQ-19 query design is **forced** by the
 Faithful-Translation-Rule. F3 forbids introducing a custom typed
 property like `b2cco:identifierScheme` on Information Content
 Entities — that would replicate DMFO's typed-attribute pattern in
@@ -195,7 +195,7 @@ The empirical claim therefore is:
 > containers) the closure cost amortises and per-query execution
 > dominates. DMFO's typed bridges scale linearly per query whereas
 > B2-CCO/native's class-hierarchy SPARQL property paths scale
-> super-linearly (driven primarily by ACQ-IV-03 over the BFO
+> super-linearly (driven primarily by ACQ-19 over the BFO
 > continuant hierarchy). At N=500 (~36 k DMFO triples) DMFO is
 > 34–43 % faster than B2-CCO/native in total pipeline time. The
 > 5-ACQ coverage advantage of DMFO therefore carries no asymptotic
@@ -257,10 +257,10 @@ cost B2-CCO/native disproportionately at scale**:
 
 | ACQ | DMFO median | B2-native median | Ratio |
 |---|---|---|---|
-| ACQ-III-08 (FSMA-204 transitive `(^has_output/has_input)+`) |  2.1 ms | **26.8 ms** | 12.8× |
-| ACQ-IV-01 (evidence gap, NOT EXISTS over `cco:is_about`)    |  5.9 ms | **46.3 ms** |  7.8× |
-| ACQ-IV-02 (causal gap, NOT EXISTS over `cco:has_output`)    |  4.8 ms | **27.0 ms** |  5.6× |
-| ACQ-IV-04 (governance gap, NOT EXISTS over `cco:prescribes`)|  3.2 ms | **30.5 ms** |  9.5× |
+| ACQ-16 (FSMA-204 transitive `(^has_output/has_input)+`) |  2.1 ms | **26.8 ms** | 12.8× |
+| ACQ-17 (evidence gap, NOT EXISTS over `cco:is_about`)    |  5.9 ms | **46.3 ms** |  7.8× |
+| ACQ-18 (causal gap, NOT EXISTS over `cco:has_output`)    |  4.8 ms | **27.0 ms** |  5.6× |
+| ACQ-20 (governance gap, NOT EXISTS over `cco:prescribes`)|  3.2 ms | **30.5 ms** |  9.5× |
 
 DMFO's typed-bridge equivalents (`dmfo:evidencedBy`,
 `dmfo:stateWasGeneratedBy`, `dmfo:governedBy`) avoid the
@@ -275,8 +275,9 @@ Faithful-Translation-Rule F3; the gap widens super-linearly with N.
 | B2-CCO/native | 14 255 ms | 262 ms | **54.3×** |
 
 Jena is 38–54× faster than rdflib at N=500. Both engines preserve
-the **same coverage outcomes** (DMFO 20/20, B2-CCO/native 14–15/20
-across both engines) and the **same architectural ranking**
+the **same coverage outcomes** (DMFO 20/20, B2-CCO/native 15/20 on
+both instantiations across both engines) and the **same architectural
+ranking**
 (DMFO outscales B2-CCO/native by N=500 under RDFS, parity under
 OWL semantics).
 

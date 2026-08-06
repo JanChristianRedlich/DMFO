@@ -10,7 +10,7 @@ Per-module breakdown of the DMFO 2.0 axiom set. Each module file in
 | O_Id | [`ontology/dmfo-identity.ttl`](../../ontology/dmfo-identity.ttl) | — | `dmfo:TimeVaryingEntity`, `dmfo:hasIdentifier`, `dmfo:identifierScheme` | top-local |
 | O_St + b(Id,St) | [`ontology/dmfo-state.ttl`](../../ontology/dmfo-state.ttl) | O_Id, PROV-O, SOSA, DUL, OWL-Time | `dmfo:Manifestation`, A1 (joint typing), A2 (`dmfo:manifestationOf`), `dmfo:hasManifestationTime` | **A1 + A2 definitional**, rest top-local |
 | O_Ev + b(St,Ev) | [`ontology/dmfo-evidence.ttl`](../../ontology/dmfo-evidence.ttl) | O_St, SOSA | `dmfo:evidencedBy`, A3 | top-local |
-| O_Co + b(St,Co) | [`ontology/dmfo-context.ttl`](../../ontology/dmfo-context.ttl) | O_St, DUL/DnS | `dmfo:governedBy`, A4 | top-local |
+| O_Co (A4 Context-internal) | [`ontology/dmfo-context.ttl`](../../ontology/dmfo-context.ttl) | O_St, DUL/DnS | `dmfo:governedBy`, A4 (`dul:Situation` × `dul:Description`) | top-local |
 | O_Act + b(St,Act) | [`ontology/dmfo-activity.ttl`](../../ontology/dmfo-activity.ttl) | O_St, PROV-O | `dmfo:stateWasGeneratedBy`, A5 | top-local |
 | O_Lo + b(Co,Lo) | [`ontology/dmfo-location.ttl`](../../ontology/dmfo-location.ttl) | O_Co, GeoSPARQL | `dmfo:situatedAt`, A6 | top-local |
 | O_identity-deriv | [`ontology/dmfo-identity-deriv.ttl`](../../ontology/dmfo-identity-deriv.ttl) | O_Id, PROV-O | `dmfo:SplitSourceIdentity`, `dmfo:MergeSourceIdentity` | top-local |

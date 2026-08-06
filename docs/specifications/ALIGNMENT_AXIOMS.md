@@ -98,7 +98,7 @@ fresh-property axioms with no other fresh symbols are top-local
 
 A3 is *optional*: a Manifestation without an `dmfo:evidencedBy` link is
 a consistent representation. The absence is queryable via
-[ACQ-IV-01](../../acqs/queries/dmfo/ACQ-IV-01_evidence_gap.sparql).
+[ACQ-17](../../acqs/queries/dmfo/ACQ-17_evidence_gap.sparql).
 
 ---
 

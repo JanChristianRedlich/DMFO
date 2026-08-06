@@ -149,6 +149,6 @@ is also emitted in the same ABox for cross-comparison.
   reproduction is needed.
 * **OWL-Time interval anchoring**. DMFO uses `dmfo:hasManifestationTime`
   pointing at a `time:Instant`; B2-CCO uses inline xsd:dateTime
-  literals on the observation/act. ACQ-II-01 (state history) compensates
+  literals on the observation/act. ACQ-03 (state history) compensates
   via the act's `cco:occurs at` site (proxy for spatial-temporal
   ordering) plus the observation's `sosa:resultTime`.

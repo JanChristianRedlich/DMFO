@@ -1,0 +1,148 @@
+
+[This log is the v1.0 IRR historical record — R1 columns show the pre-IRR
+ catalogue baseline. The single unanimous-departure item ACQ-13 was
+ subsequently reclassified from Class III to Class II in catalogue v1.1.
+ See ../../class-revisions.md.]
+
+20 items, 4 raters: R1, R2, R3, R4  (R1 = catalogue labels)
+
+==========================================================================
+PRE-REGISTERED 1 — agreement on the CLASS label
+==========================================================================
+  Fleiss' kappa over 4 raters, n=20: 0.845   95% CI [0.678, 0.964]  
+  observed 0.892   expected 0.301   target 0.80
+  Fleiss is the primary figure with more than two raters. The plan
+  pre-registered pairwise Cohen because it assumed three raters; the
+  pairwise matrix below is retained as the diagnostic.
+
+  Pairwise Cohen's kappa:
+    6 pairs · mean 0.845 · range 0.712–0.929
+    weakest pair R1<->R2 at 0.712
+    below 0.80 on 2 pair(s): R1<->R2, R2<->R3
+             R2     R3     R4
+    R1    0.712  0.929  0.857 
+    R2           0.786  0.856 
+    R3                  0.929 
+
+==========================================================================
+PRE-REGISTERED 2 — Krippendorff alpha (nominal), joint (signature, class)
+==========================================================================
+  label: joint tuple (signature-set, complexity_class)
+  alpha 0.751   Do=0.2417 De=0.9687   target 0.75 
+  Nominal distance treats any difference in the pair as total disagreement,
+  which is harsh on a set-valued label. The MASI figure below is the
+  set-aware companion; report both and say which is pre-registered.
+
+  Companion: Krippendorff alpha (nominal) on complexity_class alone
+    alpha 0.847   Do=0.1083 De=0.7082 
+    This should coincide with the class-only Fleiss kappa reported
+    above (up to a ~0.01 small-sample correction). Any gap between
+    the joint alpha and Fleiss kappa is therefore attributable to
+    the signature axis, not to metric-selection.
+
+==========================================================================
+DIAGNOSTIC — signature agreement
+==========================================================================
+  bridge            kappa   observed  prevalence  note
+  A2                0.588      0.892      9/20     
+  A3                0.857      0.975      4/20     
+  A4                1.000      1.000      4/20     
+  A5                0.875      0.967      6/20     
+  A6                1.000      1.000      3/20     
+  idderiv           0.773      0.975      2/20     sparse (2/20), unstable
+  identity_only     1.000      1.000      2/20     sparse (2/20), unstable
+  extra_chain       0.348      0.917      1/20     sparse (1/20), unstable
+  (kappa column shows the worst of the three pairs)
+  MASI alpha over signature sets: 0.845
+
+==========================================================================
+PRE-REGISTERED TRIGGER — divergence from the R1 baseline labels
+==========================================================================
+  R2: class differs on 4/20, signature on 7/20
+      class: ACQ-08, ACQ-13, ACQ-05, ACQ-02
+  R3: class differs on 1/20, signature on 4/20
+      class: ACQ-13
+  R4: class differs on 2/20, signature on 6/20
+      class: ACQ-13, ACQ-05
+
+  Unanimous departure from R1 on 1 item(s):
+    ACQ-13: R1=III, R2=II, R3=II, R4=II
+  Unanimous departure is not unreliability. It says the catalogue's coding
+  of that item needs a stated justification or a change.
+
+==========================================================================
+ADJUDICATION QUEUE
+==========================================================================
+
+  Q-02  (ACQ-11)
+    R1: class III  sig {A2, A3}
+    R2: class III  sig {A2, A3, extra_chain}  conf 3  4 min
+        The question asks for a connection between a specific(Identity) item and a specific condition(A2 - State) after which it asks for a connection between the condition and the evidence that produced it(A3 - Evidence) it then follows up with an additional bridge to a specific(Identity) device that produced the evidence(extra-chain).
+    R3: class III  sig {A2, A3, extra_chain}  conf 3   min
+        The question links the object to its states, then to the supporting measurement, requiring A2 and A3. Since the proof traces further from measurement to device, it is also flagged as extra-chain. Two bridges --> Class III.
+    R4: class III  sig {A2, A3, extra_chain}  conf 3  10 min
+        The question asks about recorded conditions, which means it need signature A2. Then it also links that condition to the measurement (evidence) so its also A3. Then it links that evidence to the device it was produced from so its also an id-deriv. The dimensions are State and Evidence, because the question asks about conditions and the evidence producing that data. Its also about existing items and a multi-bridge.
+
+  Q-03  (ACQ-16)
+    R1: class III  sig {A2, A5, idderiv}
+    R2: class III  sig {A5, extra_chain, idderiv}  conf 4  2 min
+        The question first asks for an identity-derivation for an item(Identity), continues through extra-chains further down the line and then asks for the processing step(Activity) which lead to the consumption Operation(Activity - A5).
+    R3: class III  sig {extra_chain, idderiv}  conf 2   min
+        The finished lot is traced to its source lots and processing steps, requiring id-deriv. Because this spans multiple steps it involves extra-chain and falls under Class III.
+    R4: class III  sig {extra_chain, idderiv}  conf 2  7 min
+        I only chose id-deriv because the question wants to know where the item came from. It also dives a bit deeper which led me to choose extra-chain as well.
+
+  Q-05  (ACQ-08)
+    R1: class II   sig {A3}
+    R2: class IV   sig {A2, A3}  conf 2  1.5 min
+        The question asks for an item(Identity) to condition(state) bridge(A2), followed by a three way condition to evidence bridge(A3). I am not 100% sure about it being absence. The way the question is asked ("Are they all documented?") leads me to believe that it asks for an absence of any relevant data.
+    R3: class II   sig {A3}  conf 4   min
+        The question concerns the verification of a recorded state and examines the documented measurement and entry times as well as the measuring device (A3). Since only one bridge is being tracked --> Class II.
+    R4: class II   sig {A2, A3}  conf 3  4 min
+        The question asks about conditions and their evidence so I chose signatures A2 and A3. This means that the dimensions are State and Evidence while it's also multi-bridge traversal. It could also be an extra-chain but I'm not sure if the last part of the question still counts as A3.
+
+  Q-06  (ACQ-13)
+    R1: class III  sig {A2, idderiv}
+    R2: class II   sig {idderiv}  conf 2  4 min
+        As I understand the question, it asks for a successor to source connection through their respective identity and an activity. Only one bridge(successor to source) is crossed, which leads to Class II.
+    R3: class II   sig {idderiv}  conf 4   min
+        The newly created lot is traced back to the original lot from which it was derived via a splitting step.(id-deriv) Single Bridge --> Class II
+    R4: class II   sig {idderiv}  conf 2  8 min
+        I chose id-deriv and extra-chain here, because the question asks about an item that which itentity is not preserved across a processing-step. I also chose extra-chain because the question goes a bit deeper and wants to define the specific processing step. The item also exists and because its an extra-chain I chose multi-bridge traversal.
+
+  Q-07  (ACQ-05)
+    R1: class II   sig {A3}
+    R2: class III  sig {A3, extra_chain}  conf 3  3 min
+        This questions asked about a condition(State) to Evidence connection(A3), followed by an extra chain, putting it in Class III.
+    R3: class II   sig {A3}  conf 5   min
+        For each recorded state the process proceeds to the supporting measurement as well as its time of measurement and entry(A3). Since only one bridge is being monitored it falls under Class II.
+    R4: class III  sig {A3, extra_chain}  conf 4  2 min
+        This question wants to know about conditions and the evidence supporting it while also inferring about more info on the evidence. This led me to choose A2, A3 and extra-chain.
+
+  Q-11  (ACQ-14)
+    R1: class III  sig {A2, A4, A6}
+    R2: class III  sig {A4, A6}  conf 2  5 min
+        This question has a bridge between an Occurence(State) and its respective governing rule(A4 - Context) and area(A6 - Location).
+    R3: class III  sig {A4, A6}  conf 4   min
+        For the recorded condition both the defined area and the applicable regulation must be determined and compared(A6 and A4). Two bridges --> Class III
+    R4: class III  sig {A4, A6}  conf 5  2 min
+        This question asks about the condition, then its area and finally the regulation. That means that the signatures A2, A4, and A6 should be used here. The dimensions are State, Location, and Context, accordingly. The item/condition also exists and since we used three signatures it's a multi-bridge traversal.
+
+  Q-15  (ACQ-12)
+    R1: class III  sig {A5, extra_chain}
+    R2: class III  sig {A3, A5, extra_chain, idderiv}  conf 4  1.5 min
+        The first part is a bridge between condition(State) and an Operation(Activity - A5), followed by an operation to record(Evidence) connection(A3), which is then followed by an extra-chain within the evidence domain.
+    R3: class III  sig {A5, extra_chain}  conf 4   min
+        From the generated state the process proceeds via A5 to the subsequent operation; subsequently the process chain is traced back to the earlier operation that generated the data record used(extra-chain). Multiple Bridges --> Class III.
+    R4: class III  sig {A5, extra_chain}  conf 5  1 min
+        The question wants to know about conditions and the operation that produced them while also getting more information about the operation. This means that the signatures should be A2, A5 and extra-chain.
+
+  Q-16  (ACQ-02)
+    R1: class I    sig {A2}
+    R2: class II   sig {A2}  conf 1  3 min
+        The question covers a bridge between specific Items(Identity) and their Condition(A2 - State). In the Codebook it's noted that identity-only questions can't contain any bridges. The first half of the question reads as an identity-only question, while the second half is a clear A2 Bridge. I feel like I am missing something here, which is why the confidence is low.
+    R3: class I    sig {A2}  conf 2   min
+        For each object its identifier is determined and the last recording of its state is accessed via A2. Since the state itself is not to be specified—only the time of its last recording, it falls into Class I.
+    R4: class I    sig {A2}  conf 4  1 min
+        This question asks about conditions, but not what the condition is. It only asks about the identified item and the record time. Thats why I chose A2 for its signature but Identity and Class I.
+

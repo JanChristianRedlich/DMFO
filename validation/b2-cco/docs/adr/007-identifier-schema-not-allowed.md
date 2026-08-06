@@ -3,7 +3,7 @@
 **Status:** accepted
 **Date:** 2026-05-06
 **DMFO slot affected:** Identity (cross-cutting)
-**ACQs affected:** ACQ-IV-03 (FAIR F1 — identifier-scheme-gap)
+**ACQs affected:** ACQ-19 (FAIR F1 — identifier-scheme-gap)
 
 ## Context
 
@@ -12,7 +12,7 @@ DMFO commits to `dmfo:hasIdentifier` as a datatype property on
 Where multiple identifier schemes coexist (GS1 SGTIN, GS1 SSCC, IATA
 ULD, EPCIS instance-id, etc.), DMFO additionally allows a profile to
 introduce a typed datatype property *per scheme* to make
-ACQ-IV-03 ("which entities lack an identifier under scheme S?")
+ACQ-19 ("which entities lack an identifier under scheme S?")
 expressible as a `FILTER NOT EXISTS` over a *typed* predicate.
 
 CCO 2.0 carries the corresponding pattern via the
@@ -26,7 +26,7 @@ B2-CCO must not introduce one.
 ## Decision
 
 B2-CCO does **not** introduce a typed identifier-scheme datatype
-property. ACQ-IV-03 is answered (or fails to be answered) by:
+property. ACQ-19 is answered (or fails to be answered) by:
 
 1. Asking the question in **CCO-native form**:
    ```sparql
@@ -43,13 +43,13 @@ property. ACQ-IV-03 is answered (or fails to be answered) by:
    a *list of entities without any ICE-identifier*, **not** a list of
    entities without an identifier *under a given scheme S*. The
    semantic shift is recorded in
-   [`../acq-translation.md`](../acq-translation.md) under ACQ-IV-03
+   [`../acq-translation.md`](../acq-translation.md) under ACQ-19
    with classification `(c)` (semantically shifted) per the strict
    rubric of Paper §4.2.
 
 ## Consequences
 
-* ACQ-IV-03 is **not natively answerable** in B2-CCO under the strict
+* ACQ-19 is **not natively answerable** in B2-CCO under the strict
   rubric. The CCO query returns a list, but the list is over the
   wrong granularity (any-scheme vs. given-scheme).
 * This is a *systematic* CCO limitation, not a B2-CCO modelling
@@ -80,7 +80,7 @@ property. ACQ-IV-03 is answered (or fails to be answered) by:
    But the resulting `FILTER NOT EXISTS` query is fragile: an
    `rdfs:label` rewrite or a synonym break the negation. Rejected
    on robustness grounds.
-4. **Recording the gap and classifying ACQ-IV-03 as `(c)` /
+4. **Recording the gap and classifying ACQ-19 as `(c)` /
    semantically shifted.** **Accepted.** This is consistent with
    F5 ("diagnosis over patching") and with the per-ACQ status
    reported in `validation/results/comparison-dmfo-vs-b2cco-*.csv`.

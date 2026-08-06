@@ -12,10 +12,10 @@ Entity` + `cco:is about` (ADR-003b).
 
 | Original | Strict native | What changes |
 |---|---|---|
-| `../queries/acq-05-cco.rq` (ACQ-II-03 state→evidence) | `acq-05-cco-native.rq` | substitute `sosa:hasFeatureOfInterest` → `cco:is about`; lose phenomenon/result-time + sensor annotations |
-| `../queries/acq-08-cco.rq` (ACQ-II-06 observation completeness) | `acq-08-cco-native.rq` | structurally underdetermined — Measurement ICE has no bitemporal phenomenon/result-time split |
-| `../queries/acq-11-cco.rq` (ACQ-III-03 state→evidence→sensor) | `acq-11-cco-native.rq` | structurally underdetermined — Measurement ICE has no sensor link |
-| `../queries/acq-17-cco.rq` (ACQ-IV-01 evidence gap) | `acq-17-cco-native.rq` | substitute `sosa:hasFeatureOfInterest` → `cco:is about` |
+| `../queries/acq-05-cco.rq` (ACQ-05 state→evidence) | `acq-05-cco-native.rq` | substitute `sosa:hasFeatureOfInterest` → `cco:is about`; lose phenomenon/result-time + sensor annotations |
+| `../queries/acq-08-cco.rq` (ACQ-08 observation completeness) | `acq-08-cco-native.rq` | structurally underdetermined — Measurement ICE has no bitemporal phenomenon/result-time split |
+| `../queries/acq-11-cco.rq` (ACQ-11 state→evidence→sensor) | `acq-11-cco-native.rq` | structurally underdetermined — Measurement ICE has no sensor link |
+| `../queries/acq-17-cco.rq` (ACQ-17 evidence gap) | `acq-17-cco-native.rq` | substitute `sosa:hasFeatureOfInterest` → `cco:is about` |
 
 The other 16 ACQ queries are unchanged — they don't use SOSA.
 

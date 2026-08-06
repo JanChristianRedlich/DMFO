@@ -37,7 +37,7 @@ Reproduced from `validation/b2-cco/docs/faithful-translation-rule.md`. Briefly:
 We report the diagnosis under both **B2-CCO/sosa** (ADR-003a active)
 and **B2-CCO/native** (strict ADR-003b, no SOSA co-import).
 
-### ACQ-II-06 (Class II, status DMFO ✓ → sosa ✓ → native ✗)
+### ACQ-08 (Class II, status DMFO ✓ → sosa ✓ → native ✗)
 
 DMFO: `?observation sosa:phenomenonTime ?pt ; sosa:resultTime ?rt ;
 sosa:madeBySensor ?sn .` Reports a 3-attribute completeness check
@@ -51,9 +51,9 @@ Entity has no native phenomenon/result-time distinction. Adding a
 custom `b2cco:phenomenonTime` would violate Faithful-Translation-Rule
 F3. Likewise, CCO has no native Sensor concept; the closest
 substitute (the agent of a measurement act) is already exercised by
-ACQ-III-01 and is not an evidential commitment. Reported as ✗.
+ACQ-09 and is not an evidential commitment. Reported as ✗.
 
-### ACQ-III-03 (Class III, status DMFO ✓ → sosa ✓ → native ✗)
+### ACQ-11 (Class III, status DMFO ✓ → sosa ✓ → native ✗)
 
 DMFO: `?observation sosa:hasFeatureOfInterest ?manifestation ;
 sosa:madeBySensor ?sensor .` Resolves the evidential chain
@@ -65,7 +65,7 @@ B2-CCO/native: structurally underdetermined.
 **Diagnosis (ADR-003b).** Sensor identity has no CCO-native
 counterpart. Reported as ✗.
 
-### ACQ-III-02 (Class III, status DMFO ✓ → B2-CCO ◑)
+### ACQ-10 (Class III, status DMFO ✓ → B2-CCO ◑)
 
 DMFO: `?manifestation dmfo:manifestationOf ?tve . ?situation
 dul:includesObject ?manifestation ; dmfo:governedBy ?regime .`
@@ -90,7 +90,7 @@ state's generating activity to the regulating regime through a
 single act token; the multi-state-inclusion abstraction of
 `dul:Situation` has no CCO analogue.
 
-### ACQ-III-04 (Class III, status DMFO ✓ → B2-CCO ✗ both variants)
+### ACQ-12 (Class III, status DMFO ✓ → B2-CCO ✗ both variants)
 
 DMFO (PROV-O Rec §5.7 strict reading):
 
@@ -131,7 +131,7 @@ shifted. The strict reading consistent with PROV-O Rec §5.7
 upgrades the diagnosis to (d): the role-qualification piece is
 categorically absent in CCO.
 
-### ACQ-III-05 + ACQ-III-08 (Class III, status DMFO ✓ both profiles → B2-CCO ✓ both profiles under ADR-006)
+### ACQ-13 (Class II) + ACQ-16 (Class III), status DMFO ✓ both profiles → B2-CCO ✓ both profiles under ADR-006
 
 DMFO: identity-derivation chain via `prov:wasDerivedFrom+` and
 `dmfo:SplitSourceIdentity` / `dmfo:MergeSourceIdentity`. Both
@@ -153,9 +153,9 @@ profiles under both DMFO and B2-CCO. The advantage of DMFO's typed
 `prov:wasDerivedFrom` is **ergonomic**, not categorical: the SPARQL
 is roughly 2× the length of the DMFO version (two-hop join vs.
 single property path) and traversal time is ~12 % higher
-(1.56 ms vs. 1.40 ms median on ACQ-III-08).
+(1.56 ms vs. 1.40 ms median on ACQ-16).
 
-### ACQ-IV-03 (Class IV, status DMFO ✓ → B2-CCO ◑)
+### ACQ-19 (Class IV, status DMFO ✓ → B2-CCO ◑)
 
 DMFO: `?tve dmfo:hasIdentifier ?id . FILTER NOT EXISTS { ?tve
 dmfo:identifierScheme ?s . }` Detects TVEs with an identifier

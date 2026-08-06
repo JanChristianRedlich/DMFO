@@ -1,4 +1,4 @@
-# ACQ-III-01 (B2-CCO) — TVE → state → activity → agent
+# ACQ-09 (B2-CCO) — TVE → state → activity → agent
 # Classification: (b) — extra hop via Quality.
 # DMFO: ?m dmfo:manifestationOf ?tve ; dmfo:stateWasGeneratedBy ?a .
 #       ?a prov:wasAssociatedWith ?agent .

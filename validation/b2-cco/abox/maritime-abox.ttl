@@ -137,7 +137,7 @@ ex:CustomsControl_HLXU   a b2mar:CustomsControl_Act ;
 
 ex:PendingHandover_MSKU  a cco:ont00000005 ;        # bare cco:Act, no governing regulation
     bfo:BFO_0000171 ex:Yard_CTA ;
-    rdfs:comment "Pending-handover act for MSKU; no regulatory regime declared (ACQ-IV-04 governance gap)."@en .
+    rdfs:comment "Pending-handover act for MSKU; no regulatory regime declared (ACQ-20 governance gap)."@en .
 
 ex:Regime_EU_UCC  a b2mar:RegulatoryRegime ;
     cco:ont00001942 ex:CustomsControl_HLXU ;        # prescribes
@@ -182,7 +182,7 @@ ex:Obs_GateRead_HLXU      a sosa:Observation ;
 # so the same KB can answer ACQs under either variant. The two
 # variants share the same measured-Quality target, so empirically
 # the per-ACQ row counts differ only on those queries that filter
-# by SOSA-specific properties (ACQ-II-06: phenomenon vs result time).
+# by SOSA-specific properties (ACQ-08: phenomenon vs result time).
 
 ex:Measurement_AIS_Alina   a b2mar:AIS_Measurement ;
     cco:ont00001808 ex:Q_ALINA_OnBerth ;            # is about

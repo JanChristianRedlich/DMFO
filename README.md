@@ -3,7 +3,7 @@
 > **Reproduction package** for the paper *"DMFO: A Modular Alignment
 > Architecture for Situationally Interpretable State Representations"*.
 >
-> **Version:** 1.0.0 (May 2026)
+> **Version:** 1.1.0 (August 2026)
 **License:** code [Apache-2.0](LICENSE.txt) · ontology & data [CC BY 4.0](LICENSE-DATA.txt)
 > **OWL profile:** OWL 2 DL / SROIQ(D)
 
@@ -57,7 +57,7 @@ DMFO/
 │   ├── dmfo-identity.ttl          ← O_Id (dmfo:TimeVaryingEntity)
 │   ├── dmfo-state.ttl             ← O_St + b(Id,St)  (A1, A2)
 │   ├── dmfo-evidence.ttl          ← O_Ev + b(St,Ev)  (A3)
-│   ├── dmfo-context.ttl           ← O_Co + b(St,Co)  (A4)
+│   ├── dmfo-context.ttl           ← O_Co (A4 Context-internal)
 │   ├── dmfo-activity.ttl          ← O_Act + b(St,Act)(A5)
 │   ├── dmfo-location.ttl          ← O_Lo + b(Co,Lo)  (A6)
 │   ├── dmfo-identity-deriv.ttl    ← O_identity-deriv (split/merge)
@@ -124,9 +124,8 @@ DMFO/
 │   ├── specifications/ALIGNMENT_AXIOMS.md  ← A1–A6 formal spec (Manchester + Turtle + locality)
 │   ├── specifications/PROFILE_AUTHORING.md ← 5-step profile-authoring guide
 │   ├── appendix-A-formal.md            ← per-axiom Turtle, locality, imports
-│   ├── appendix-C-acq-catalogue.md     ← per-framework ACQ result matrix
-│   ├── appendix-C-scaling.md           ← N=1…500 scaling test
-│   ├── appendix-D-examples.md          ← worked examples + necessity matrix
+│   ├── appendix-B-scaling.md           ← N=1…500 scaling test
+│   ├── appendix-C-examples.md          ← per-framework result matrix + worked examples + necessity matrix
 │   └── DEVELOPER_GUIDE.md
 │
 ├── visualization/
@@ -145,8 +144,8 @@ DMFO/
 ### One-shot reproduction
 
 ```bash
-docker build -t dmfo:1.0.0 .
-docker run --rm -v "$PWD/validation/results:/work/validation/results" dmfo:1.0.0
+docker build -t dmfo:1.1.0 .
+docker run --rm -v "$PWD/validation/results:/work/validation/results" dmfo:1.1.0
 ```
 
 The container runs the full pipeline (validate, conformance, locality,
@@ -177,7 +176,7 @@ python validation/scripts/run_all_acqs.py --profile maritime
 arq --data ontology/dmfo-full.ttl \
     --data profiles/maritime/mar-tbox.ttl \
     --data profiles/maritime/mar-abox.ttl \
-    --query acqs/queries/dmfo/ACQ-III-01_state_activity_agent.sparql
+    --query acqs/queries/dmfo/ACQ-09_state_activity_agent.sparql
 ```
 
 ### Visualization
@@ -216,8 +215,8 @@ Output of `python validation/scripts/run_all_acqs.py --all` with
 
 Both instantiations score 20/20 because the maritime ABox includes
 the LCL deconsolidation pattern (UN/CEFACT MMT, IMO FAL.5/Circ.42 §3.5)
-that exercises the same identity-derivation chain (ACQ-III-05 +
-ACQ-III-08) as food's split/merge scenario.
+that exercises the same identity-derivation chain (ACQ-13 +
+ACQ-16) as food's split/merge scenario.
 
 Locality: per `python validation/scripts/locality_check.py`, two axioms
 in `O_St + b(Id,St)` are definitional (A1, A2 — Paper Theorem 2(b)); all
@@ -225,6 +224,38 @@ other axioms are top-local (Theorem 2(a)).
 
 Conformance: both maritime and food profiles pass A1–A6 ASK-checks +
 SHACL validation against the DMFO core shapes.
+
+KB metrics reproducing every count that appears in the paper —
+`python validation/scripts/kb_metrics.py` writes
+`validation/results/kb_metrics.json`. Headline numbers:
+
+* **DMFO core**: 4 classes; 6 object properties = 5 bridges (A2–A6) +
+  1 OWL-Time hook (`dmfo:hasManifestationTime`); 3 datatype
+  properties; 162 raw triples.
+* **Maritime ABox**: 171 asserted triples, 154 of them example-scoped
+  (the delta of 17 is bnode-rooted RDF-list triples reachable only
+  from inside those 154 subject IRIs — they are loaded into the
+  reasoner and count toward the closure below); profile total
+  (TBox + ABox) 267; profile + DMFO core 429; OWL-RL closure 1 207;
+  RDFS closure 928.
+* **Food ABox**: 112 asserted triples, 99 of them example-scoped
+  (delta 13, same reason); profile total 183; profile + core 345;
+  OWL-RL closure 992; RDFS closure 752.
+* **B2-CCO closures** (same rdflib + OWL-RL / RDFS run as DMFO):
+  sosa maritime 795 / 557; native maritime 789 / 551.
+* **Aggregate** (DMFO core + both profiles, named-IRI counting):
+  45 classes; 6 object properties (5 bridges A2–A6 + 1 OWL-Time hook);
+  6 datatype properties; 612 raw triples; OWL-RL closure 1 701;
+  RDFS closure 1 300.
+
+Every number above is a field in `kb_metrics.json` — Table 2 in the
+paper is derivable in full from this single artefact JSON.
+
+The maritime accounting the paper caption of Table 2 and §4.2 cite is
+*171 asserted ABox triples, 154 of them example-scoped*. The closure
+columns (`OWL-RL 1 207`, `RDFS 928`) are computed over the full 171,
+since bnode-rooted list triples are load-bearing under reasoning even
+when they carry no example-namespace subject.
 
 ---
 
@@ -241,7 +272,10 @@ SHACL validation against the DMFO core shapes.
 - [ACQ catalog](acqs/catalogue.md) — 20 ACQs with
   source standard, class, bridge dependency, expected outcome.
 - [Profile authoring](docs/specifications/PROFILE_AUTHORING.md) —
-  5-step procedure to author a new DMFO-conformant profile.
+  5-step reference procedure to author a new DMFO-conformant profile.
+- [Profile authoring tutorial](docs/TUTORIAL_MINIMAL_PROFILE.md) —
+  step-by-step walkthrough that builds a minimal profile from scratch
+  and runs the conformance validator after each step.
 - [Developer guide](docs/DEVELOPER_GUIDE.md) — how to extend, contribute,
   release.
 
@@ -250,14 +284,14 @@ SHACL validation against the DMFO core shapes.
 - [Appendix A — Formal Properties](docs/appendix-A-formal.md) —
   per-axiom Turtle, OWL 2 DL construct table, decidability check,
   per-module locality classification, imports manifest with hashes.
-- [Appendix C.1 — ACQ result matrix](docs/appendix-C-acq-catalogue.md)
-  — DMFO / B1 / B2-CCO/sosa / B2-CCO/native per-ACQ results, with
-  ADR-keyed diagnosis.
-- [Appendix C.2 — Scaling test (N=1…500)](docs/appendix-C-scaling.md)
+- [Appendix B — Scaling test (N=1…500)](docs/appendix-B-scaling.md)
   — rdflib + Jena cross-engine replication, crossover analysis.
-- [Appendix D — Worked examples + component-necessity matrix](docs/appendix-D-examples.md)
-  — abstract pattern, maritime + food bindings, split/merge,
-  strictest-applicable-obligation, per-component × per-ACQ matrix.
+- [Appendix C — Per-framework result matrix, worked examples,
+  component-necessity matrix](docs/appendix-C-examples.md) —
+  DMFO / B1 / B2-CCO/sosa / B2-CCO/native per-ACQ results with
+  ADR-keyed diagnosis; abstract pattern, maritime + food bindings,
+  split/merge, strictest-applicable-obligation; per-component × per-ACQ
+  necessity matrix.
 
 ### Methodology artefacts
 
@@ -283,8 +317,8 @@ ontology and data artifacts:
 
 | Component                                   | License      | File          |
 |---------------------------------------------|--------------|---------------|
-| Source code (scripts, validators, runners)  | Apache-2.0   | `LICENSE`     |
-| Ontology modules, profiles, SHACL shapes, ACQ catalogue, ABoxes, benchmarks | CC-BY-4.0 | `LICENSE-DATA` |
+| Source code (scripts, validators, runners)  | Apache-2.0   | [`LICENSE.txt`](LICENSE.txt) |
+| Ontology modules, profiles, SHACL shapes, ACQ catalogue, ABoxes, benchmarks | CC-BY-4.0 | [`LICENSE-DATA.txt`](LICENSE-DATA.txt) |
 
 In short: **code is Apache-2.0, the ontology and data artifacts are
 CC-BY-4.0.** When reusing the ontology or data, please attribute via the
@@ -295,10 +329,12 @@ canonical citation below.
 ### Citation
 
 > Redlich, J. C., Kloke, P., & Bosse, S. (2026). *DMFO: A Modular Alignment
-> Architecture for Situationally Interpretable State Representations* (v1.0)
-> [Data set]. Zenodo. https://doi.org/10.5281/zenodo.20074688
+> Architecture for Situationally Interpretable State Representations* (v1.1)
+> [Software]. Zenodo. https://doi.org/10.5281/zenodo.20074687
 
-Concept DOI (all versions): https://doi.org/10.5281/zenodo.20074687
+Concept DOI (all versions): https://doi.org/10.5281/zenodo.20074687 ·
+v1.0.0 version DOI: https://doi.org/10.5281/zenodo.20074688 ·
+v1.1.0 version DOI: assigned on next Zenodo release.
 
 
 ---
@@ -308,3 +344,37 @@ Concept DOI (all versions): https://doi.org/10.5281/zenodo.20074687
 **Jan Christian Redlich** (corresponding) · jan.redlich@bonnsystems.com · Bonn Systems GmbH, Bonn, Germany
 **Peter Kloke** · peter.kloke@bonnsystems.com · Bonn Systems GmbH, Bonn, Germany
 **Sebastian Bosse** · sebastian.bosse@hhi.fraunhofer.de · Fraunhofer Heinrich-Hertz-Institut (HHI), Berlin, Germany
+
+---
+
+## Acknowledgment
+
+This work was carried out within the projects **CritSupPort** and
+**AgriFoodLoop**, funded by the German Federal Ministry of Research,
+Technology and Space ([BMFTR](https://www.bmftr.bund.de/)) under grant
+numbers 13N17742 and 01MN26010A, respectively. CritSupPort is funded
+under the security research programme *Research for Civil Security*
+([sifo.de](https://www.sifo.de/)), administered by the project
+management agency VDI Technologiezentrum GmbH
+([VDI TZ](https://vditz.de/)). AgriFoodLoop is funded within the
+GreenTech Innovation Competition, administered by
+[DLR Projektträger](https://www.dlr.de/pt/). The application domains
+and use cases of both projects served as the basis for the validation
+of the presented framework. The authors thank the consortium partners
+as well as the project management agencies for their valuable
+collaboration and support. We also thank the annotators of the
+inter-rater-reliability study.
+
+<p>
+  <a href="https://www.bmftr.bund.de/">
+    <img src="https://www.bmftr.bund.de/SiteGlobals/Frontend/Images/images/logo.svg?__blob=normal&v=7"
+         alt="BMFTR" height="60">
+  </a>
+  &nbsp;&nbsp;
+  <a href="https://www.critsupport.de/">
+    <img src="https://www.critsupport.de/wp-content/uploads/2026/03/Logo-CritSupPort-1-scaled.png"
+         alt="CritSupPort" height="60">
+  </a>
+  &nbsp;&nbsp;
+  <img src="docs/logos/agrifoodloop.svg" alt="AgriFoodLoop" height="60">
+</p>

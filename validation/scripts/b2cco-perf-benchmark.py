@@ -70,14 +70,14 @@ B2_NATIVE_BY_KEY = {f.stem.rsplit('-cco-', 1)[0]: f for f in B2_NATIVE.glob('acq
 
 # Map B2 keys → ACQ ids (same order as DMFO)
 KEY_TO_ID = {
-    'acq-01': 'ACQ-I-01',  'acq-02': 'ACQ-I-02',
-    'acq-03': 'ACQ-II-01', 'acq-04': 'ACQ-II-02', 'acq-05': 'ACQ-II-03',
-    'acq-06': 'ACQ-II-04', 'acq-07': 'ACQ-II-05', 'acq-08': 'ACQ-II-06',
-    'acq-09': 'ACQ-III-01', 'acq-10': 'ACQ-III-02', 'acq-11': 'ACQ-III-03',
-    'acq-12': 'ACQ-III-04', 'acq-13': 'ACQ-III-05', 'acq-14': 'ACQ-III-06',
-    'acq-15': 'ACQ-III-07', 'acq-16': 'ACQ-III-08',
-    'acq-17': 'ACQ-IV-01', 'acq-18': 'ACQ-IV-02',
-    'acq-19': 'ACQ-IV-03', 'acq-20': 'ACQ-IV-04',
+    'acq-01': 'ACQ-01',  'acq-02': 'ACQ-02',
+    'acq-03': 'ACQ-03', 'acq-04': 'ACQ-04', 'acq-05': 'ACQ-05',
+    'acq-06': 'ACQ-06', 'acq-07': 'ACQ-07', 'acq-08': 'ACQ-08',
+    'acq-09': 'ACQ-09', 'acq-10': 'ACQ-10', 'acq-11': 'ACQ-11',
+    'acq-12': 'ACQ-12', 'acq-13': 'ACQ-13', 'acq-14': 'ACQ-14',
+    'acq-15': 'ACQ-15', 'acq-16': 'ACQ-16',
+    'acq-17': 'ACQ-17', 'acq-18': 'ACQ-18',
+    'acq-19': 'ACQ-19', 'acq-20': 'ACQ-20',
 }
 
 def load_kb(files):

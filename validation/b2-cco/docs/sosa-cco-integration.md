@@ -77,12 +77,12 @@ rather than an object identity), the SOSA assertions are kept
 predicate (e.g. `sosa:madeBySensor`); queries that need the CCO
 ICE-level information target `cco:is_about`.
 
-This is what makes ACQ-III-03 ("which sensor produced the
+This is what makes ACQ-11 ("which sensor produced the
 observation that evidences this state?") answerable in the
 sosa-coimport variant: the SPARQL query traverses
 `?obs sosa:madeBySensor ?sensor` directly. Without the SOSA
 co-import (i.e. in the strict-native variant) there is no sensor
-concept in CCO, and ACQ-III-03 becomes structurally underdetermined
+concept in CCO, and ACQ-11 becomes structurally underdetermined
 — classified `(d)` per ADR-003b.
 
 ---
@@ -95,10 +95,10 @@ re-classified:
 
 | ACQ | sosa-coimport | strict-native | Reason |
 |---|---|---|---|
-| ACQ-II-03 | ✓ (a — pure SOSA) | ✓ (b — CCO `cco:is_about`) | Both routes work; native is one step longer. |
-| ACQ-II-06 | ✓ (a — `sosa:observedProperty`) | ✗ (d — no observed-property in CCO) | The SOSA "what was observed" question has no CCO native form. |
-| ACQ-III-03 | ✓ (a — `sosa:madeBySensor`) | ✗ (d — no sensor concept in CCO) | CCO has no device class. |
-| ACQ-IV-01 | ✓ (a — `FILTER NOT EXISTS sosa:hasFeatureOfInterest`) | ✗ (d — same reason as ACQ-II-06; the negation has no CCO form either) | The absence-detection mirror of II-06. |
+| ACQ-05 | ✓ (a — pure SOSA) | ✓ (b — CCO `cco:is_about`) | Both routes work; native is one step longer. |
+| ACQ-08 | ✓ (a — `sosa:observedProperty`) | ✗ (d — no observed-property in CCO) | The SOSA "what was observed" question has no CCO native form. |
+| ACQ-11 | ✓ (a — `sosa:madeBySensor`) | ✗ (d — no sensor concept in CCO) | CCO has no device class. |
+| ACQ-17 | ✓ (a — `FILTER NOT EXISTS sosa:hasFeatureOfInterest`) | ✗ (d — same reason as ACQ-08; the negation has no CCO form either) | The absence-detection mirror of II-06. |
 
 ---
 
@@ -109,7 +109,7 @@ The paper's claim — that B2-CCO's coverage gap is **systematic**, not
 attributable to a *single* CCO commitment (no native sensor / no
 native observed-property concept). Adding SOSA fixes them. Adding
 typed bridges (the DMFO move) fixes them more cleanly *and* fixes
-ACQ-III-04 + ACQ-IV-03, which the SOSA co-import does **not** fix.
+ACQ-12 + ACQ-19, which the SOSA co-import does **not** fix.
 
 This is the architectural difference, expressed as a 3-row table:
 
@@ -120,8 +120,8 @@ This is the architectural difference, expressed as a 3-row table:
 | DMFO + (A1)–(A6)           | 20 / 20 | +5 vs. native, +3 vs. sosa | (top)            |
 
 The two ACQs that DMFO answers but sosa-coimport does not are
-ACQ-III-04 (PROV-O qualified usage / hadRole — ADR-002) and
-ACQ-IV-03 (typed scheme identifier — ADR-007). These are
+ACQ-12 (PROV-O qualified usage / hadRole — ADR-002) and
+ACQ-19 (typed scheme identifier — ADR-007). These are
 **not** SOSA-related, so SOSA co-import doesn't help.
 
 ---

@@ -1,4 +1,4 @@
-# ACQ-I-02 (B2-CCO) — EPCIS 4-attribute approximation
+# ACQ-02 (B2-CCO) — EPCIS 4-attribute approximation
 # Classification: (b) — last-time approximation via Observation
 # resultTime, since CCO Qualities have no native time-anchor.
 

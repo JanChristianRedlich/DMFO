@@ -19,7 +19,7 @@
 # property; cycle prevention is a SHACL SPARQLConstraint enforced
 # in the validation layer (Paper §3.3, Principle P2).
 #
-# Reference: Paper §3.3, Appendix D.
+# Reference: Paper §3.3, Appendix C.
 # =============================================================
 
 @prefix dmfo:    <https://w3id.org/dmfo#> .

@@ -115,7 +115,7 @@ ex:Handover_FAC_to_DC  a b2food:ColdChainHandover ;
     rdfs:label "Cold-chain handover at facility 2026-04-14 16:00Z"@en .
 
 # Deliberate causal-gap orphan: receipt-only act with no
-# state-bearing output. Used by ACQ-IV-02 (causal gap).
+# state-bearing output. Used by ACQ-18 (causal gap).
 ex:Act_Orphan_Receipt a b2food:ProcessingActivity ;
     cco:ont00001921 ex:Lot_RAW_ING_2026_0411 .
     # NB: no cco:has output → the receipt has no documented
@@ -169,7 +169,7 @@ ex:Meas_TempLog_FINAL    a b2food:TemperatureLog ;
     rdfs:label "Temperature log final-delta 2026-04-14 16:05Z"@en .
 
 # Deliberate evidence-gap on PROC_B: no observation references
-# Q_PROC_B_InColdStorage. Used by ACQ-IV-01.
+# Q_PROC_B_InColdStorage. Used by ACQ-17.
 
 # ─────────────────────────────────────────────────────────────
 # Context (Process Regulations) — ADR-004
@@ -185,7 +185,7 @@ ex:Recall_PROC_B  a b2food:RecallControl_Act ;
 
 ex:Pending_OrphanReceipt  a cco:ont00000005 ;       # bare act, no governance
     bfo:BFO_0000171 ex:Facility_Bonn ;
-    rdfs:comment "Pending regulatory situation; no regime declared (ACQ-IV-04 gap)."@en .
+    rdfs:comment "Pending regulatory situation; no regime declared (ACQ-20 gap)."@en .
 
 ex:Regime_EU_178_2002  a b2food:FoodLawRegime ;
     cco:ont00001942 ex:Compliance_FINAL ;            # prescribes
