@@ -4,12 +4,10 @@ title: "DMFO: A Modular Alignment Architecture for Situationally Interpretable S
 type: software
 version: 1.1.0
 date-released: "2026-08-07"
-# Dual-licensed. Source code (validators, runners, harnesses): Apache-2.0
-# (see LICENSE.txt). Ontology, profiles, SHACL shapes, ACQ catalogue,
-# ABoxes and benchmarks: CC-BY-4.0 (see LICENSE-DATA.txt).
-license:
-  - Apache-2.0
-  - CC-BY-4.0
+# Primary artifact license (software). Ontology, profiles, SHACL shapes,
+# ACQ catalogue, ABoxes and benchmarks are additionally distributed
+# under CC-BY-4.0 — see LICENSE-DATA.txt and the README license section.
+license: Apache-2.0
 authors:
   - family-names: Redlich
     given-names: Jan Christian
