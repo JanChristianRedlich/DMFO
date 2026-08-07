@@ -1,12 +1,15 @@
 cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
 title: "DMFO: A Modular Alignment Architecture for Situationally Interpretable State Representations"
 type: software
-version: 1.0.0
-date-released: "2026-05-07"
+version: 1.1.0
+date-released: "2026-08-07"
 # Dual-licensed. Source code (validators, runners, harnesses): Apache-2.0
 # (see LICENSE.txt). Ontology, profiles, SHACL shapes, ACQ catalogue,
 # ABoxes and benchmarks: CC-BY-4.0 (see LICENSE-DATA.txt).
-license: "Apache-2.0 AND CC-BY-4.0"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
 authors:
   - family-names: Redlich
     given-names: Jan Christian
@@ -22,9 +25,6 @@ authors:
     affiliation: "Fraunhofer Heinrich-Hertz-Institut (HHI), Berlin, Germany"
 repository-code: "https://github.com/JanChristianRedlich/DMFO"
 identifiers:
-  - type: doi
-    value: 10.5281/zenodo.20074688
-    description: Version DOI (v1.0.0)
   - type: doi
     value: 10.5281/zenodo.20074687
     description: Concept DOI (all versions)
@@ -52,4 +52,3 @@ preferred-citation:
       email: sebastian.bosse@hhi.fraunhofer.de
       affiliation: "Fraunhofer Heinrich-Hertz-Institut (HHI), Berlin, Germany"
   year: 2026
-  status: unpublished
