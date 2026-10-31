@@ -6,6 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.2.0] – 2026-10-31 — Agricultural profile
+
+### Added
+
+- **Agricultural profile** `profiles/agri/` (namespace
+  `https://w3id.org/dmfo/profiles/agri#`, prefix `akr:`): TBox with six
+  modelling decisions (D1–D6), a constructed field-year as ABox, SHACL
+  shapes, boundary fixtures, expected result sets and `evaluate.py`,
+  which runs the competency questions, boundary cases, SHACL
+  validation, baselines, dependency analysis and derivation runs.
+- CI runs the conformance check and the evaluation of the agri profile.
+
+### Changed
+
+- `validation/scripts/conformance_validator.py`: SHACL results of
+  severity `sh:Info` no longer count as non-conformance; the agri
+  check-set shape reports silent operation–frame pairs as Info.
+
 ## [1.0.0] – 2026-05-03 — Initial release
 
 First public release of the DMFO reproduction package.

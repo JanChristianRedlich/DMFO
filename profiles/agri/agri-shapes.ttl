@@ -1,0 +1,93 @@
+####################################################################
+# DMFO agricultural profile (akr:) — SHACL shapes, release 1.2.0
+# Constraints on the joint use of the profile terms. Shapes with
+# severity sh:Violation must hold for every assessment; the check-set
+# shape reports silent operation-frame pairs with severity sh:Info.
+####################################################################
+
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix akr:  <https://w3id.org/dmfo/profiles/agri#> .
+@prefix dmfo: <https://w3id.org/dmfo#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+<https://w3id.org/dmfo/profiles/agri/shapes> a owl:Ontology ;
+    sh:declare [ sh:prefix "akr"  ; sh:namespace "https://w3id.org/dmfo/profiles/agri#"^^xsd:anyURI ] ,
+               [ sh:prefix "dmfo" ; sh:namespace "https://w3id.org/dmfo#"^^xsd:anyURI ] ,
+               [ sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI ] ,
+               [ sh:prefix "xsd"  ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+akr:WertungShape a sh:NodeShape ;
+    sh:targetClass akr:Wertung ;
+    # exactly one subject: an operation or a state
+    sh:xone ( [ sh:path akr:bewertet ; sh:minCount 1 ; sh:maxCount 1 ]
+              [ sh:path akr:bewertetZustand ; sh:minCount 1 ; sh:maxCount 1 ] ) ;
+    sh:property [ sh:path dmfo:governedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path akr:kriterium ; sh:minCount 1 ; sh:maxCount 1 ; sh:class akr:Pruefkriterium ] ;
+    sh:property [ sh:path akr:periodeVon ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ;
+    sh:property [ sh:path akr:periodeBis ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYear ] ;
+    sh:property [ sh:path akr:modus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( akr:Geltend akr:Historisch akr:Kontrafaktisch akr:Prospektiv ) ] ;
+    sh:property [ sh:path akr:anwendbarkeit ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( akr:Anwendbar akr:NichtAnwendbar akr:Ungeklaert ) ] ;
+    sh:property [ sh:path akr:bearbeitungsstand ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( akr:Ausstehend akr:Blockiert akr:Abgeschlossen ) ] ;
+    sh:property [ sh:path akr:verdict ; sh:maxCount 1 ] ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:minCount 1 ] ;
+    sh:sparql [
+        sh:message "A result requires an applicable, completed assessment." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:verdict ?v .
+            FILTER NOT EXISTS { $this akr:anwendbarkeit akr:Anwendbar ;
+                                      akr:bearbeitungsstand akr:Abgeschlossen } }""" ] ;
+    sh:sparql [
+        sh:message "An applicable, completed assessment needs a result." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:anwendbarkeit akr:Anwendbar ;
+                                             akr:bearbeitungsstand akr:Abgeschlossen .
+            FILTER NOT EXISTS { $this akr:verdict ?v } }""" ] ;
+    sh:sparql [
+        sh:message "A quantity needs a value and a unit." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:verdict ?v . ?v a akr:Quantitaet .
+            FILTER NOT EXISTS { $this akr:wert ?w ; akr:einheit ?u } }""" ] ;
+    sh:sparql [
+        sh:message "A blocked assessment names the missing attribute." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:bearbeitungsstand akr:Blockiert .
+            FILTER NOT EXISTS { $this akr:blockiertDurch ?m } }""" ] ;
+    sh:sparql [
+        sh:message "The criterion must belong to the family of the governing frame version." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:kriterium ?k ; dmfo:governedBy ?c .
+            ?k akr:teilVon ?f . FILTER NOT EXISTS { ?c akr:familie ?f } }""" ] ;
+    sh:sparql [
+        sh:message "An applicable assessment must lie within the campaign-year scope of its frame version." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:modus akr:Geltend ; dmfo:governedBy ?c ;
+                                             akr:periodeBis ?p .
+            ?c akr:regiertAntragsjahr ?any .
+            FILTER NOT EXISTS { ?c akr:regiertAntragsjahr ?y . FILTER(STR(?y) = STR(?p)) } }""" ] ;
+    sh:sparql [
+        sh:message "An applicable assessment must use the method version in force at computation time." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this WHERE { $this akr:modus akr:Geltend ; dmfo:governedBy ?c ;
+                                             prov:wasGeneratedBy ?run .
+            ?run prov:startedAtTime ?t .
+            ?c akr:giltFuerBerechnungenAb ?from ; akr:familie ?f .
+            BIND(xsd:date(SUBSTR(STR(?t), 1, 10)) AS ?d)
+            { FILTER(?d < ?from) }
+            UNION
+            { ?c2 akr:familie ?f ; akr:giltFuerBerechnungenAb ?from2 .
+              FILTER(?from2 > ?from && ?from2 <= ?d) } }""" ] .
+
+akr:PruefumfangShape a sh:NodeShape ;
+    sh:targetSubjectsOf akr:aufSchlag ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        sh:message "Silent pair: no applicable assessment for a frame version in the field's check set." ;
+        sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
+        sh:select """SELECT $this ?value WHERE { $this akr:aufSchlag ?s . ?s akr:unterliegt ?value .
+            FILTER NOT EXISTS { ?w akr:bewertet $this ; dmfo:governedBy ?value ;
+                                   akr:modus akr:Geltend } }""" ] .

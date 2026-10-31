@@ -1,0 +1,550 @@
+@prefix akr: <https://w3id.org/dmfo/profiles/agri#> .
+@prefix dmfo: <https://w3id.org/dmfo#> .
+@prefix ex: <https://example.org/betrieb-A/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:w-R0-12-2027-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R0-12-2025-typ,
+        ex:w-R0-12-2026-typ,
+        ex:w-R0-12-2027-typ ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R0-12 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Prospektiv ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselVerletzt .
+
+ex:w-R0-13-2026-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R0-13-2024-typ,
+        ex:w-R0-13-2025-typ,
+        ex:w-R0-13-2026-typ ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R0-13 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselErfuellt .
+
+ex:w-R1-12-2027-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R1-12-2025-typ,
+        ex:w-R1-12-2026-typ,
+        ex:w-R1-12-2027-typ ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R1-12 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselVerletzt .
+
+ex:w-R1-13-2026-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R1-13-2024-typ,
+        ex:w-R1-13-2025-typ,
+        ex:w-R1-13-2026-typ ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R1-13 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselVerletzt .
+
+ex:w-R2-12-2027-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R2-12-2025-typ,
+        ex:w-R2-12-2026-typ,
+        ex:w-R2-12-2027-typ ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R2-12 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselErfuellt .
+
+ex:w-R2-13-2026-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R2-13-2024-typ,
+        ex:w-R2-13-2025-typ,
+        ex:w-R2-13-2026-typ ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R2-13 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselErfuellt .
+
+ex:w-R3-12-2027-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R3-12-2025-typ,
+        ex:w-R3-12-2026-typ,
+        ex:w-R3-12-2027-typ ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R3-12 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselVerletzt .
+
+ex:w-R3-13-2026-gloez7 a akr:Wertung ;
+    prov:wasDerivedFrom ex:w-R3-13-2024-typ,
+        ex:w-R3-13-2025-typ,
+        ex:w-R3-13-2026-typ ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:applicabilityCondition ex:cond-R3-13 ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-18-1 ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:FruchtwechselVerletzt .
+
+ex:w-R4-0502-ctx-THG-IPCC2006-T1 a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R4 ;
+    dmfo:governedBy akr:ctx-THG-IPCC2006-T1 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertet ex:akt-0502 ;
+    akr:einheit "kg CO2-eq/ha" ;
+    akr:kriterium akr:krit-THG-N2O-direkt ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:Emissionsbeitrag ;
+    akr:wert 768.0 .
+
+ex:w-R4-0502-ctx-THG-IPCC2019-T1 a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R4 ;
+    dmfo:governedBy akr:ctx-THG-IPCC2019-T1 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertet ex:akt-0502 ;
+    akr:einheit "kg CO2-eq/ha" ;
+    akr:kriterium akr:krit-THG-N2O-direkt ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:Emissionsbeitrag ;
+    akr:wert 461.0 .
+
+ex:cond-R0-12 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R0-13 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R1-12 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R1-13 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R2-12 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R2-13 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R3-12 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:cond-R3-13 a akr:Anwendbarkeitsbedingung ;
+    akr:conditionBasis akr:krit-GLOEZ7-18-3 ;
+    akr:conditionHolds true ;
+    akr:conditionOn ex:betrieb-A .
+
+ex:w-R0-12-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R0-12-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R0-12-2027-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Prospektiv ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2027"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R0-13-2024-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-04-2024 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2024"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R0-13-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturGemenge .
+
+ex:w-R0-13-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R0 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Geltend ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R1-12-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R1-12-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R1-12-2027-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2027"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R1-13-2024-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-04-2024 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2024"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R1-13-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R1-13-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R1 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R2-12-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R2-12-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturGemenge .
+
+ex:w-R2-12-2027-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2027"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R2-13-2024-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-04-2024 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2024"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R2-13-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturGemenge .
+
+ex:w-R2-13-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R2 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R3-12-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R3-12-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R3-12-2027-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-12-2027 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2027"^^xsd:gYear ;
+    akr:periodeVon "2027"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R3-13-2024-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-04-2024 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2024"^^xsd:gYear ;
+    akr:periodeVon "2024"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R3-13-2025-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2025 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2025 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2025"^^xsd:gYear ;
+    akr:periodeVon "2025"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:w-R3-13-2026-typ a akr:Wertung ;
+    prov:wasGeneratedBy ex:lauf-R3 ;
+    dmfo:governedBy akr:ctx-Foerderrecht-2026 ;
+    akr:anwendbarkeit akr:Anwendbar ;
+    akr:bearbeitungsstand akr:Abgeschlossen ;
+    akr:bewertetZustand ex:zust-13-2026 ;
+    akr:kriterium akr:krit-GLOEZ7-Hauptkultur ;
+    akr:modus akr:Kontrafaktisch ;
+    akr:periodeBis "2026"^^xsd:gYear ;
+    akr:periodeVon "2026"^^xsd:gYear ;
+    akr:verdict akr:HauptkulturMais .
+
+ex:lauf-R4 a prov:Activity ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:regelmodul ;
+            prov:hadPlan ex:verfahren-thg ] ;
+    prov:startedAtTime "2026-10-15T12:00:00+02:00"^^xsd:dateTime ;
+    prov:used ex:akt-0502 ;
+    akr:modus akr:Geltend .
+
+ex:lauf-R0 a prov:Activity ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:regelmodul ;
+            prov:hadPlan ex:verfahren-gloez7 ] ;
+    prov:startedAtTime "2026-10-15T12:00:00+02:00"^^xsd:dateTime ;
+    prov:used ex:zust-04-2024,
+        ex:zust-12-2025,
+        ex:zust-12-2026,
+        ex:zust-12-2027,
+        ex:zust-13-2025,
+        ex:zust-13-2026 ;
+    akr:modus akr:Geltend .
+
+ex:lauf-R1 a prov:Activity ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:regelmodul ;
+            prov:hadPlan ex:verfahren-gloez7 ] ;
+    prov:startedAtTime "2026-10-15T12:00:00+02:00"^^xsd:dateTime ;
+    prov:used ex:zust-04-2024,
+        ex:zust-12-2025,
+        ex:zust-12-2026,
+        ex:zust-12-2027,
+        ex:zust-13-2025,
+        ex:zust-13-2026 ;
+    akr:modus akr:Kontrafaktisch .
+
+ex:lauf-R2 a prov:Activity ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:regelmodul ;
+            prov:hadPlan ex:verfahren-gloez7 ] ;
+    prov:startedAtTime "2026-10-15T12:00:00+02:00"^^xsd:dateTime ;
+    prov:used ex:zust-04-2024,
+        ex:zust-12-2025,
+        ex:zust-12-2026,
+        ex:zust-12-2027,
+        ex:zust-13-2025,
+        ex:zust-13-2026 ;
+    akr:modus akr:Kontrafaktisch .
+
+ex:lauf-R3 a prov:Activity ;
+    prov:qualifiedAssociation [ a prov:Association ;
+            prov:agent ex:regelmodul ;
+            prov:hadPlan ex:verfahren-gloez7 ] ;
+    prov:startedAtTime "2026-10-15T12:00:00+02:00"^^xsd:dateTime ;
+    prov:used ex:zust-04-2024,
+        ex:zust-12-2025,
+        ex:zust-12-2026,
+        ex:zust-12-2027,
+        ex:zust-13-2025,
+        ex:zust-13-2026 ;
+    akr:modus akr:Kontrafaktisch .
+

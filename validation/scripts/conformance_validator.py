@@ -118,6 +118,7 @@ def run_shacl(profile_tbox: Graph, profile_abox: Graph, profile_shapes: Graph,
         shacl_graph=shapes,
         ont_graph=None,
         inference="rdfs",
+        allow_infos=True,  # sh:Info results (e.g. silent pairs) are reported, not violations
         debug=False,
     )
     return {"conforms": bool(conforms), "report": txt}

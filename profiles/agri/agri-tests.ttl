@@ -1,0 +1,41 @@
+####################################################################
+# DMFO agricultural profile (akr:) — boundary fixtures, release 1.2.0
+# Loaded together with agri-tbox.ttl and agri-abox.ttl for tests T3
+# and T4 of evaluate.py; not part of the instantiation statistics.
+####################################################################
+
+@prefix dmfo: <https://w3id.org/dmfo#> .
+@prefix akr:  <https://w3id.org/dmfo/profiles/agri#> .
+@prefix ex:   <https://example.org/betrieb-A/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# T3: holdings at the 10-ha boundary of § 18(3) Nr. 5 GAPKondV,
+# each with maize in three consecutive years
+ex:betrieb-T10 a akr:Betrieb ;
+    akr:ackerflaecheHa "10.0"^^xsd:decimal ; akr:gruenlandanteil "0.10"^^xsd:decimal .
+ex:schlag-T10 a akr:Ackerschlag ; akr:bewirtschaftetVon ex:betrieb-T10 .
+ex:zust-T10-2024 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T10 ;
+    akr:antragsjahr "2024"^^xsd:gYear ; akr:kulturart akr:Silomais .
+ex:zust-T10-2025 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T10 ;
+    akr:antragsjahr "2025"^^xsd:gYear ; akr:kulturart akr:Silomais .
+ex:zust-T10-2026 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T10 ;
+    akr:antragsjahr "2026"^^xsd:gYear ; akr:kulturart akr:Silomais .
+
+ex:betrieb-T10x a akr:Betrieb ;
+    akr:ackerflaecheHa "10.1"^^xsd:decimal ; akr:gruenlandanteil "0.10"^^xsd:decimal .
+ex:schlag-T10x a akr:Ackerschlag ; akr:bewirtschaftetVon ex:betrieb-T10x .
+ex:zust-T10x-2024 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T10x ;
+    akr:antragsjahr "2024"^^xsd:gYear ; akr:kulturart akr:Silomais .
+ex:zust-T10x-2025 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T10x ;
+    akr:antragsjahr "2025"^^xsd:gYear ; akr:kulturart akr:Silomais .
+ex:zust-T10x-2026 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T10x ;
+    akr:antragsjahr "2026"^^xsd:gYear ; akr:kulturart akr:Silomais .
+
+# T4: a field without a crop state for 2025 inside the window 2024-2026
+ex:betrieb-T4 a akr:Betrieb ;
+    akr:ackerflaecheHa "20.0"^^xsd:decimal ; akr:gruenlandanteil "0.20"^^xsd:decimal .
+ex:schlag-T4 a akr:Ackerschlag ; akr:bewirtschaftetVon ex:betrieb-T4 .
+ex:zust-T4-2024 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T4 ;
+    akr:antragsjahr "2024"^^xsd:gYear ; akr:kulturart akr:Silomais .
+ex:zust-T4-2026 a akr:Anbauzustand ; dmfo:manifestationOf ex:schlag-T4 ;
+    akr:antragsjahr "2026"^^xsd:gYear ; akr:kulturart akr:Silomais .

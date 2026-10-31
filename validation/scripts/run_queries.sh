@@ -33,6 +33,9 @@ python3 validation/scripts/conformance_validator.py profiles/maritime || true
 step "2/6  Conformance — food profile"
 python3 validation/scripts/conformance_validator.py profiles/food || true
 
+step "2/6  Conformance — agri profile"
+python3 validation/scripts/conformance_validator.py profiles/agri || true
+
 step "3/6  Top-locality classification"
 python3 validation/scripts/locality_check.py
 
@@ -56,6 +59,9 @@ pyshacl -s shapes/dmfo-core-shapes.ttl \
 
 step "5/6  ACQ catalog + B1 ablation"
 python3 validation/scripts/run_all_acqs.py --all
+
+step "5/6  Agricultural profile evaluation"
+python3 profiles/agri/evaluate.py
 
 step "6/6  HermiT reasoning (optional)"
 if command -v java >/dev/null 2>&1; then

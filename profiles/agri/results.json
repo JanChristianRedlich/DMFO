@@ -1,0 +1,598 @@
+{
+  "stats": {
+    "triples_tbox_abox": 845,
+    "fields": 3,
+    "operations": 5,
+    "frame_versions": 10,
+    "families": 6,
+    "normative": 5,
+    "analytic": 5,
+    "criteria": 16,
+    "assumed_criteria": 7,
+    "asserted_assessments": 18,
+    "derived_assessments": 34,
+    "observations": 10,
+    "triples_per_assessment": 15.2
+  },
+  "e1": {
+    "CQ-01": {
+      "class": "I",
+      "construct": "identity",
+      "question": "Which fields does the holding manage, under which identifier?",
+      "n": 3,
+      "expected_n": 3,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-02": {
+      "class": "I",
+      "construct": "activity",
+      "question": "Which operations were carried out on field 12 in 2026?",
+      "n": 5,
+      "expected_n": 5,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-03": {
+      "class": "I",
+      "construct": "context",
+      "question": "Which frames are represented, normative and analytic?",
+      "n": 10,
+      "expected_n": 10,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-04": {
+      "class": "II",
+      "construct": "A2",
+      "question": "Which crop states are assigned to which field?",
+      "n": 6,
+      "expected_n": 6,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-05": {
+      "class": "II",
+      "construct": "A5",
+      "question": "Which operation generated a given crop state?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-06": {
+      "class": "II",
+      "construct": "A3",
+      "question": "On what evidence, of which strength, does a crop state rest?",
+      "n": 4,
+      "expected_n": 4,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-07": {
+      "class": "II",
+      "construct": "A4",
+      "question": "Which applicable assessments does an operation carry, under which frame version and criterion?",
+      "n": 16,
+      "expected_n": 16,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-08": {
+      "class": "II",
+      "construct": "A6",
+      "question": "Which assessments are bound to a designated zone?",
+      "n": 2,
+      "expected_n": 2,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-09": {
+      "class": "III",
+      "construct": "A4+result",
+      "question": "Which operations carry divergent results under two frames?",
+      "n": 9,
+      "expected_n": 9,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-10": {
+      "class": "III",
+      "construct": "A4+tension",
+      "question": "Which operation carries an asserted conflict, of which type?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-11": {
+      "class": "III",
+      "construct": "A4+version",
+      "question": "How is an operation classified under a version and its predecessor?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-12": {
+      "class": "III",
+      "construct": "A4+method",
+      "question": "How does a quantity differ between a method version and its predecessor?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-13": {
+      "class": "III",
+      "construct": "A2+id. deriv.",
+      "question": "Does the state sequence reach across a field split?",
+      "n": 2,
+      "expected_n": 2,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-14": {
+      "class": "III",
+      "construct": "conditions",
+      "question": "Which assessments depend on a condition attached to another carrier?",
+      "n": 4,
+      "expected_n": 4,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-15": {
+      "class": "III",
+      "construct": "A4+aggregation",
+      "question": "Which analytic frames share a model and differ in aggregation level?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-16": {
+      "class": "III",
+      "construct": "A3+contradiction",
+      "question": "Where do remote sensing and declaration disagree, at what confidence?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-17": {
+      "class": "IV",
+      "construct": "A3+not exists",
+      "question": "Which completed assessments rest on no measured evidence?",
+      "n": 10,
+      "expected_n": 10,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-18": {
+      "class": "IV",
+      "construct": "A3+not exists",
+      "question": "Which completed assessments rest on no evidence at all?",
+      "n": 4,
+      "expected_n": 4,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-19": {
+      "class": "IV",
+      "construct": "attribute gap",
+      "question": "Which assessment is blocked by an attribute the log does not capture?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-20": {
+      "class": "IV",
+      "construct": "attribute gap, inv.",
+      "question": "Which captured attributes are required by no modelled assessment?",
+      "n": 1,
+      "expected_n": 1,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-21": {
+      "class": "IV",
+      "construct": "A4+not exists",
+      "question": "Which operation-frame pairs of the check set are silent?",
+      "n": 11,
+      "expected_n": 11,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    },
+    "CQ-22": {
+      "class": "IV",
+      "construct": "status",
+      "question": "Which assessments carry no result, and why?",
+      "n": 4,
+      "expected_n": 4,
+      "match": true,
+      "missing": [],
+      "unexpected": []
+    }
+  },
+  "tests": {
+    "T1 divergent labels are not conflict candidates": true,
+    "T2 explicit n/a differs from silence": true,
+    "T3 10-ha boundary": true,
+    "T4 missing state in the window": true,
+    "T5 evidence of the operation does not carry every assessment": true,
+    "T6 two criteria under one frame version": true
+  },
+  "shacl": {
+    "violations": 0,
+    "infos": 11,
+    "messages": []
+  },
+  "b1_dmfo_core": {
+    "CQ-01": "same",
+    "CQ-02": "same",
+    "CQ-03": "coarser",
+    "CQ-04": "same",
+    "CQ-05": "same",
+    "CQ-06": "coarser",
+    "CQ-07": "coarser",
+    "CQ-08": "same",
+    "CQ-09": "coarser",
+    "CQ-10": "none",
+    "CQ-11": "none",
+    "CQ-12": "none",
+    "CQ-13": "same",
+    "CQ-14": "none",
+    "CQ-15": "none",
+    "CQ-16": "same",
+    "CQ-17": "coarser",
+    "CQ-18": "coarser",
+    "CQ-19": "none",
+    "CQ-20": "none",
+    "CQ-21": "none",
+    "CQ-22": "none"
+  },
+  "b2_projection": {
+    "CQ-01": "same",
+    "CQ-02": "same",
+    "CQ-03": "same",
+    "CQ-04": "same",
+    "CQ-05": "same",
+    "CQ-06": "same",
+    "CQ-07": "coarser",
+    "CQ-08": "coarser",
+    "CQ-09": "coarser",
+    "CQ-10": "none",
+    "CQ-11": "none",
+    "CQ-12": "none",
+    "CQ-13": "same",
+    "CQ-14": "coarser",
+    "CQ-15": "same",
+    "CQ-16": "same",
+    "CQ-17": "coarser",
+    "CQ-18": "coarser",
+    "CQ-19": "coarser",
+    "CQ-20": "same",
+    "CQ-21": "none",
+    "CQ-22": "coarser"
+  },
+  "verdict_typing": {
+    "pairs": 9,
+    "cross_type": 6,
+    "same_type": 3,
+    "same_type_opposite_polarity": 1,
+    "candidates": [
+      [
+        "akt-1005",
+        "w-1005-thg",
+        "w-1005-aukm"
+      ]
+    ]
+  },
+  "e4": {
+    "R0": {
+      "scenario": "as modelled",
+      "mode": "Geltend",
+      "outcomes": {
+        "schlag-13/2026": "FruchtwechselErfuellt",
+        "schlag-12/2027": "FruchtwechselVerletzt"
+      },
+      "verdict_flips": 0,
+      "typing_flips": 0,
+      "new_assessments": 8,
+      "field_triples": 0,
+      "frame_triples": 0
+    },
+    "R1": {
+      "scenario": "2026 rule applied to 2024-2025",
+      "mode": "Kontrafaktisch",
+      "outcomes": {
+        "schlag-13/2026": "FruchtwechselVerletzt",
+        "schlag-12/2027": "FruchtwechselVerletzt"
+      },
+      "verdict_flips": 1,
+      "typing_flips": 1,
+      "new_assessments": 8,
+      "field_triples": 0,
+      "frame_triples": 4
+    },
+    "R2": {
+      "scenario": "2026 rule withdrawn",
+      "mode": "Kontrafaktisch",
+      "outcomes": {
+        "schlag-13/2026": "FruchtwechselErfuellt",
+        "schlag-12/2027": "FruchtwechselErfuellt"
+      },
+      "verdict_flips": 1,
+      "typing_flips": 1,
+      "new_assessments": 8,
+      "field_triples": 0,
+      "frame_triples": 4
+    },
+    "R3": {
+      "scenario": "AMS classification adopted for 2025",
+      "mode": "Kontrafaktisch",
+      "outcomes": {
+        "schlag-13/2026": "FruchtwechselVerletzt",
+        "schlag-12/2027": "FruchtwechselVerletzt"
+      },
+      "verdict_flips": 1,
+      "typing_flips": 1,
+      "new_assessments": 8,
+      "field_triples": 2,
+      "frame_triples": 0
+    },
+    "R4": {
+      "scenario": "direct N2O recomputed from the record",
+      "n_input_kg_per_ha": 184.49999999999997,
+      "values": {
+        "ctx-THG-IPCC2006-T1": 768,
+        "ctx-THG-IPCC2019-T1": 461
+      },
+      "asserted": {
+        "ctx-THG-IPCC2019-T1": 461,
+        "ctx-THG-IPCC2006-T1": 768
+      },
+      "method_in_force": "ctx-THG-IPCC2019-T1",
+      "agrees_with_asserted": true
+    }
+  },
+  "e4_expected": {
+    "R0": true,
+    "R4": true
+  },
+  "dependencies": {
+    "D1a frame types": {
+      "emptied": [
+        "CQ-03",
+        "CQ-15"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0
+    },
+    "D1b families": {
+      "emptied": [],
+      "changed": [],
+      "derivation": "impossible",
+      "tests_failed": [
+        "T1 divergent labels are not conflict candidates",
+        "T3 10-ha boundary",
+        "T4 missing state in the window"
+      ],
+      "shacl_violations": 0
+    },
+    "D1c criteria": {
+      "emptied": [
+        "CQ-07",
+        "CQ-11"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [
+        "T6 two criteria under one frame version"
+      ],
+      "shacl_violations": 18
+    },
+    "D2a campaign-year scope": {
+      "emptied": [],
+      "changed": [],
+      "derivation": "impossible",
+      "tests_failed": [
+        "T3 10-ha boundary",
+        "T4 missing state in the window"
+      ],
+      "shacl_violations": 0
+    },
+    "D2b computation-date scope": {
+      "emptied": [],
+      "changed": [],
+      "derivation": "impossible",
+      "tests_failed": [],
+      "shacl_violations": 0
+    },
+    "D2c succession": {
+      "emptied": [
+        "CQ-11",
+        "CQ-12"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0,
+      "derivable_from_scopes": true
+    },
+    "D2d periods": {
+      "emptied": [],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 36
+    },
+    "D2e modes": {
+      "emptied": [
+        "CQ-07",
+        "CQ-09",
+        "CQ-17",
+        "CQ-18",
+        "CQ-22"
+      ],
+      "changed": [
+        "CQ-21"
+      ],
+      "derivation": "unchanged",
+      "tests_failed": [
+        "T1 divergent labels are not conflict candidates",
+        "T2 explicit n/a differs from silence",
+        "T5 evidence of the operation does not carry every assessment",
+        "T6 two criteria under one frame version"
+      ],
+      "shacl_violations": 18,
+      "derivable_from_scopes": true
+    },
+    "D3a applicability": {
+      "emptied": [
+        "CQ-22"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 32
+    },
+    "D3b processing status": {
+      "emptied": [
+        "CQ-17",
+        "CQ-18",
+        "CQ-19",
+        "CQ-22"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [
+        "T5 evidence of the operation does not carry every assessment"
+      ],
+      "shacl_violations": 32
+    },
+    "D3c check set": {
+      "emptied": [
+        "CQ-21"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [
+        "T2 explicit n/a differs from silence"
+      ],
+      "shacl_violations": 0
+    },
+    "D4a result types, polarity": {
+      "emptied": [],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [
+        "T1 divergent labels are not conflict candidates"
+      ],
+      "shacl_violations": 0
+    },
+    "D4b typed tension": {
+      "emptied": [
+        "CQ-10"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0
+    },
+    "D4c values, units": {
+      "emptied": [
+        "CQ-12"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 2
+    },
+    "D5a applicability conditions": {
+      "emptied": [],
+      "changed": [
+        "CQ-14"
+      ],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0
+    },
+    "D5b fulfilment conditions": {
+      "emptied": [],
+      "changed": [
+        "CQ-14"
+      ],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0
+    },
+    "D6a evidence links": {
+      "emptied": [],
+      "changed": [
+        "CQ-17",
+        "CQ-18"
+      ],
+      "derivation": "unchanged",
+      "tests_failed": [
+        "T5 evidence of the operation does not carry every assessment"
+      ],
+      "shacl_violations": 0
+    },
+    "D6b evidential strength": {
+      "emptied": [
+        "CQ-06"
+      ],
+      "changed": [
+        "CQ-17"
+      ],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0
+    },
+    "D6c contradiction": {
+      "emptied": [
+        "CQ-16"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 0,
+      "derivable_from_domain_data": true
+    },
+    "D6d data requirements": {
+      "emptied": [
+        "CQ-19",
+        "CQ-20"
+      ],
+      "changed": [],
+      "derivation": "unchanged",
+      "tests_failed": [],
+      "shacl_violations": 1
+    }
+  }
+}

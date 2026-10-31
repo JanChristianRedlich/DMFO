@@ -3,7 +3,7 @@
 > **Reproduction package** for the paper *"DMFO: A Modular Alignment
 > Architecture for Situationally Interpretable State Representations"*.
 >
-> **Version:** 1.1.0 (August 2026)
+> **Version:** 1.2.0 (October 2026)
 **License:** code [Apache-2.0](LICENSE.txt) · ontology & data [CC BY 4.0](LICENSE-DATA.txt)
 > **OWL profile:** OWL 2 DL / SROIQ(D)
 
@@ -65,15 +65,22 @@ DMFO/
 │   ├── catalog-v001.xml           ← Protégé catalog
 │   └── imports/                   ← cached W3C / OGC vocabularies
 │
-├── profiles/                # the two paper instantiations
+├── profiles/                # the two paper instantiations + agricultural profile
 │   ├── maritime/                  ← Instantiation I  (port-call IMO FAL.5)
 │   │   ├── mar-tbox.ttl
 │   │   ├── mar-abox.ttl
 │   │   └── mar-shapes.ttl
-│   └── food/                      ← Instantiation II (FDA FSMA-204 KDE/CTE)
-│       ├── food-tbox.ttl
-│       ├── food-abox.ttl
-│       └── food-shapes.ttl
+│   ├── food/                      ← Instantiation II (FDA FSMA-204 KDE/CTE)
+│   │   ├── food-tbox.ttl
+│   │   ├── food-abox.ttl
+│   │   └── food-shapes.ttl
+│   └── agri/                      ← agricultural profile, see its README
+│       ├── agri-tbox.ttl
+│       ├── agri-abox.ttl
+│       ├── agri-shapes.ttl
+│       ├── agri-tests.ttl         ← boundary fixtures
+│       ├── evaluate.py            ← CQs, tests, SHACL, baselines, runs
+│       └── expected-results.json, results.json, derived.ttl
 │
 ├── shapes/                  # DMFO core SHACL shapes
 │   ├── dmfo-core-shapes.ttl       ← (A1)–(A6) conformance
@@ -144,8 +151,8 @@ DMFO/
 ### One-shot reproduction
 
 ```bash
-docker build -t dmfo:1.1.0 .
-docker run --rm -v "$PWD/validation/results:/work/validation/results" dmfo:1.1.0
+docker build -t dmfo:1.2.0 .
+docker run --rm -v "$PWD/validation/results:/work/validation/results" dmfo:1.2.0
 ```
 
 The container runs the full pipeline (validate, conformance, locality,
@@ -162,8 +169,10 @@ bash validation/scripts/fetch_imports.sh           # cache W3C/OGC vocabs
 python validation/scripts/validate_kb.py           # KB syntax + bridge-GCI check
 python validation/scripts/conformance_validator.py profiles/maritime
 python validation/scripts/conformance_validator.py profiles/food
+python validation/scripts/conformance_validator.py profiles/agri
 python validation/scripts/locality_check.py        # Theorem 2 reproduction
 python validation/scripts/run_all_acqs.py --all    # 20 ACQs + B1 ablation
+python profiles/agri/evaluate.py                   # agri profile evaluation
 ```
 
 ### Single SPARQL query
@@ -329,7 +338,7 @@ canonical citation below.
 ### Citation
 
 > Redlich, J. C., Kloke, P., & Bosse, S. (2026). *DMFO: A Modular Alignment
-> Architecture for Situationally Interpretable State Representations* (v1.1)
+> Architecture for Situationally Interpretable State Representations* (v1.2)
 > [Software]. Zenodo. https://doi.org/10.5281/zenodo.20074687
 
 Concept DOI (all versions): https://doi.org/10.5281/zenodo.20074687 ·

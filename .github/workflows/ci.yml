@@ -26,6 +26,8 @@ jobs:
         run: python validation/scripts/conformance_validator.py profiles/maritime
       - name: Conformance check (food)
         run: python validation/scripts/conformance_validator.py profiles/food
+      - name: Conformance check (agri)
+        run: python validation/scripts/conformance_validator.py profiles/agri
       - name: Locality classification
         run: python validation/scripts/locality_check.py
       - name: SHACL — maritime
@@ -44,6 +46,8 @@ jobs:
                   -e ontology/dmfo-full.ttl \
                   -d profiles/food/food-abox.ttl \
                   -f human
+      - name: Agricultural profile evaluation
+        run: python profiles/agri/evaluate.py
       - name: ACQ catalog + B1 ablation
         run: python validation/scripts/run_all_acqs.py --all
       - name: Upload results
