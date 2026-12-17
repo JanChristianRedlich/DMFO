@@ -16,7 +16,7 @@
 #
 #   Modules: identity, state, evidence, context, activity, location,
 #            identity-deriv
-#   Profiles: maritime, food
+#   Profiles: maritime, food, agri
 #
 # HTML clients (browsers, Accept: text/html) are redirected to the
 # GitHub repo as the human-readable landing page; all other Accept
@@ -45,7 +45,7 @@ RewriteRule ^(identity|state|evidence|context|activity|location|identity-deriv)/
             https://github.com/JanChristianRedlich/DMFO/blob/main/ontology/dmfo-$1.ttl  [R=302,L]
 
 RewriteCond %{HTTP_ACCEPT}  text/html
-RewriteRule ^profiles/(maritime|food)/?$ \
+RewriteRule ^profiles/(maritime|food|agri)/?$ \
             https://github.com/JanChristianRedlich/DMFO/tree/main/profiles/$1  [R=302,L]
 
 # ------------------------------------------------------------------
@@ -61,7 +61,10 @@ RewriteRule ^(identity|state|evidence|context|activity|location|identity-deriv)/
             https://raw.githubusercontent.com/JanChristianRedlich/DMFO/v$2/ontology/dmfo-$1.ttl  [R=302,L]
 
 # Versioned profile ontology:  /dmfo/profiles/maritime/1.0.0
-RewriteRule ^profiles/(maritime|food)/([0-9]+\.[0-9]+\.[0-9]+)/?$ \
+# (the maritime TBox file is named mar-tbox.ttl, the others {profile}-tbox.ttl)
+RewriteRule ^profiles/maritime/([0-9]+\.[0-9]+\.[0-9]+)/?$ \
+            https://raw.githubusercontent.com/JanChristianRedlich/DMFO/v$1/profiles/maritime/mar-tbox.ttl  [R=302,L]
+RewriteRule ^profiles/(food|agri)/([0-9]+\.[0-9]+\.[0-9]+)/?$ \
             https://raw.githubusercontent.com/JanChristianRedlich/DMFO/v$2/profiles/$1/$1-tbox.ttl  [R=302,L]
 
 # ------------------------------------------------------------------
@@ -76,8 +79,10 @@ RewriteRule ^(identity|state|evidence|context|activity|location|identity-deriv)/
 RewriteRule ^full/?$ \
             https://raw.githubusercontent.com/JanChristianRedlich/DMFO/main/ontology/dmfo-full.ttl  [R=302,L]
 
-# Profile TBox:  /dmfo/profiles/maritime, /dmfo/profiles/food
-RewriteRule ^profiles/(maritime|food)/?$ \
+# Profile TBox:  /dmfo/profiles/maritime, /dmfo/profiles/food, /dmfo/profiles/agri
+RewriteRule ^profiles/maritime/?$ \
+            https://raw.githubusercontent.com/JanChristianRedlich/DMFO/main/profiles/maritime/mar-tbox.ttl  [R=302,L]
+RewriteRule ^profiles/(food|agri)/?$ \
             https://raw.githubusercontent.com/JanChristianRedlich/DMFO/main/profiles/$1/$1-tbox.ttl  [R=302,L]
 
 # ------------------------------------------------------------------

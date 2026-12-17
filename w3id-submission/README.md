@@ -43,7 +43,7 @@ Jan Christian Redlich (same as maintainer).
 
 **Modules:** `identity`, `state`, `evidence`, `context`, `activity`,
 `location`, `identity-deriv`.
-**Profiles:** `maritime`, `food`.
+**Profiles:** `maritime`, `food`, `agri`.
 
 HTML clients (browsers sending `Accept: text/html`) are redirected to
 the GitHub repository as the human-readable landing page; all other
@@ -62,6 +62,8 @@ curl -sI https://w3id.org/dmfo/full/1.0.0         # → dmfo-full.ttl (tag v1.0.
 curl -sI https://w3id.org/dmfo/identity           # → dmfo-identity.ttl (main)
 curl -sI https://w3id.org/dmfo/identity/1.0.0     # → dmfo-identity.ttl (tag v1.0.0)
 curl -sI https://w3id.org/dmfo/profiles/maritime  # → mar-tbox.ttl (main)
+curl -sI https://w3id.org/dmfo/profiles/agri      # → agri-tbox.ttl (main)
+curl -sI https://w3id.org/dmfo/profiles/agri/1.3.0  # → agri-tbox.ttl (tag v1.3.0)
 
 # HTML landing
 curl -sI -H "Accept: text/html" https://w3id.org/dmfo
