@@ -17,7 +17,8 @@
 
 <https://w3id.org/dmfo/full>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/dmfo/full/1.0.0> ;
+    owl:versionIRI <https://w3id.org/dmfo/full/1.3.0> ;
+    owl:priorVersion <https://w3id.org/dmfo/full/1.0.0> ;
     rdfs:label "DMFO Full TBox (aggregated)"@en ;
     rdfs:comment "All DMFO modules in one file. Equivalent to the import closure of https://w3id.org/dmfo."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

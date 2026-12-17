@@ -24,7 +24,8 @@
 
 <https://w3id.org/dmfo/evidence>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/dmfo/evidence/1.0.0> ;
+    owl:versionIRI <https://w3id.org/dmfo/evidence/1.3.0> ;
+    owl:priorVersion <https://w3id.org/dmfo/evidence/1.0.0> ;
     rdfs:label "DMFO Evidence Module"@en ;
     rdfs:comment "Bridge dmfo:evidencedBy, alignment axiom (A3)."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

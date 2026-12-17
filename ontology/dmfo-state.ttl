@@ -31,7 +31,8 @@
 
 <https://w3id.org/dmfo/state>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/dmfo/state/1.0.0> ;
+    owl:versionIRI <https://w3id.org/dmfo/state/1.3.0> ;
+    owl:priorVersion <https://w3id.org/dmfo/state/1.0.0> ;
     rdfs:label "DMFO State Module"@en ;
     rdfs:comment "Anchor class dmfo:Manifestation, alignment axioms (A1) and (A2)."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;

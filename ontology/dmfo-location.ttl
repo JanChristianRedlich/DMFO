@@ -27,7 +27,8 @@
 
 <https://w3id.org/dmfo/location>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/dmfo/location/1.0.0> ;
+    owl:versionIRI <https://w3id.org/dmfo/location/1.3.0> ;
+    owl:priorVersion <https://w3id.org/dmfo/location/1.0.0> ;
     rdfs:label "DMFO Location Module"@en ;
     rdfs:comment "Bridge dmfo:situatedAt, alignment axiom (A6)."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
@@ -38,7 +39,7 @@
 
 dmfo:situatedAt
     a owl:ObjectProperty ;
-    rdfs:label "in zone"@en ;
+    rdfs:label "situated at"@en ;
     rdfs:isDefinedBy <https://w3id.org/dmfo> ;
     rdfs:domain dul:Situation ;
     rdfs:range  geo:Feature ;

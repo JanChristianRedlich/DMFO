@@ -32,7 +32,8 @@
 
 <https://w3id.org/dmfo/identity-deriv>
     a owl:Ontology ;
-    owl:versionIRI <https://w3id.org/dmfo/identity-deriv/1.0.0> ;
+    owl:versionIRI <https://w3id.org/dmfo/identity-deriv/1.3.0> ;
+    owl:priorVersion <https://w3id.org/dmfo/identity-deriv/1.0.0> ;
     rdfs:label "DMFO Identity-Derivation Module"@en ;
     rdfs:comment "Split and merge identity-derivation classes for transformation-intensive entities."@en ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
