@@ -3,7 +3,7 @@
 > **Reproduction package** for the paper *"DMFO: A Modular Alignment
 > Architecture for Situationally Interpretable State Representations"*.
 >
-> **Version:** 1.2.0 (October 2026)
+> **Version:** 1.3.0 (December 2026)
 **License:** code [Apache-2.0](LICENSE.txt) · ontology & data [CC BY 4.0](LICENSE-DATA.txt)
 > **OWL profile:** OWL 2 DL / SROIQ(D)
 
@@ -151,8 +151,8 @@ DMFO/
 ### One-shot reproduction
 
 ```bash
-docker build -t dmfo:1.2.0 .
-docker run --rm -v "$PWD/validation/results:/work/validation/results" dmfo:1.2.0
+docker build -t dmfo:1.3.0 .
+docker run --rm -v "$PWD/validation/results:/work/validation/results" dmfo:1.3.0
 ```
 
 The container runs the full pipeline (validate, conformance, locality,

@@ -6,6 +6,66 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [1.3.0] – 2026-12-17 — Agricultural profile aligned with the GIL 2027 paper
+
+### Changed
+
+- `profiles/agri/evaluate.py`: baseline classification — a rewrite with an
+  empty result now counts as "none" (B2: 10 same / 7 different / 5 none);
+  E1 query time is printed, not stored.
+- `profiles/agri/agri-tbox.ttl` (version IRI
+  `https://w3id.org/dmfo/profiles/agri/1.3.0`), aligned with the GIL 2027
+  paper:
+  - English labels for every term the paper names (modes, result values,
+    polarity, value and unit, periods, conditions, evidence and
+    data-requirement properties); mode `akr:Geltend` is labelled "in
+    force" instead of "applicable", which clashed with `akr:Anwendbar`;
+  - comments on modes, procedures, polarity and conflict candidates match
+    the paper (a conflict candidate comes from an explicit comparison
+    rule, not from opposite polarity);
+  - every class and property is declared; together with DMFO and its
+    imports the profile passes the OWL 2 DL profile check of the OWL API,
+    and HermiT finds core, profile, case, fixtures and derived
+    assessments consistent when told to ignore `xsd:gYear` and
+    `xsd:date`, which lie outside the OWL 2 datatype map;
+  - new section "Domain vocabulary" declares the terms the case and the
+    check procedures use (holding and field attributes, crop types,
+    operation types as subclasses of `prov:Activity`, observation
+    methods, frame parameters such as `akr:ef1`), each with domain, range
+    and English label;
+  - `akr:modus` may also describe a derivation run (domain
+    `akr:Wertung ⊔ prov:Activity`); before, the runs in `derived.ttl`
+    were implied to be assessments.
+
+  The TBox has 412 instead of 205 triples; ABox, shapes, fixtures,
+  expected results and all results are unchanged.
+- `profiles/agri/agri-shapes.ttl`: messages of the scope and check-set
+  shapes say "in force" for the mode.
+- `profiles/agri/evaluate.py`: the GHG run is linked to the slurry
+  operation by `prov:wasInformedBy` instead of `prov:used`; an operation
+  is a `prov:Activity`, which PROV-O keeps disjoint from `prov:Entity`,
+  so `derived.ttl` made the ontology inconsistent.
+- `results.json` and `derived.ttl` regenerated; all result sets, tests
+  and runs unchanged.
+- Core module headers (`ontology/dmfo-*.ttl`): version IRIs 1.3.0 with
+  `owl:priorVersion` 1.0.0, `owl:versionInfo` "1.3.0" in `dmfo-base.ttl`
+  (release checklist, `docs/DEVELOPER_GUIDE.md`). No axiom changed.
+- `w3id-submission/`: rewrite rules and README cover the `agri` profile.
+
+### Fixed
+
+- `ontology/dmfo-location.ttl`: `dmfo:situatedAt` is labelled "situated
+  at"; the label "in zone" was left over from the rename of `inZone`.
+- Core declarations required by OWL 2 DL for external vocabulary:
+  `skos:scopeNote` and `dcterms:identifier` (`dmfo-identity.ttl`),
+  `skos:closeMatch` (`dmfo-context.ttl`), `dcterms:modified`
+  (`dmfo-base.ttl`). DMFO with its imports now passes the OWL 2 DL
+  profile check of the OWL API; the remaining reports concern PROV-O
+  itself.
+- `w3id-submission/.htaccess`: the maritime profile resolves to
+  `mar-tbox.ttl`; the generic rule pointed to `maritime-tbox.ttl`, which
+  does not exist.
+
 ## [1.2.0] – 2026-10-31 — Agricultural profile
 
 ### Added
