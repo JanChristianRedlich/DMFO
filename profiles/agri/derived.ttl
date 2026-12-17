@@ -493,7 +493,7 @@ ex:lauf-R4 a prov:Activity ;
             prov:agent ex:regelmodul ;
             prov:hadPlan ex:verfahren-thg ] ;
     prov:startedAtTime "2026-10-15T12:00:00+02:00"^^xsd:dateTime ;
-    prov:used ex:akt-0502 ;
+    prov:wasInformedBy ex:akt-0502 ;
     akr:modus akr:Geltend .
 
 ex:lauf-R0 a prov:Activity ;

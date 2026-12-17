@@ -1,5 +1,5 @@
 ####################################################################
-# DMFO agricultural profile (akr:) — ABox, release 1.2.0
+# DMFO agricultural profile (akr:) — ABox, release 1.3.0
 # Case: field 12 of holding A, management year 2026, five operations,
 # five frame families; GAEC 7 versioning case on fields 12 and 13.
 #

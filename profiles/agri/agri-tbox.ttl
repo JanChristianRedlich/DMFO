@@ -1,12 +1,13 @@
 ####################################################################
-# DMFO agricultural profile (akr:) — TBox, release 1.2.0
+# DMFO agricultural profile (akr:) — TBox, release 1.3.0
 #
 # Reused from DMFO 1.0.0 (not claimed): reified assessments as
 # dul:Situation, dmfo:governedBy (A4) to a dul:Description, the
 # evidence bridge dmfo:evidencedBy (A3), identity derivation.
 #
 # Contributed modelling decisions, each marked with its kind:
-#   D1 frames: families, versions, criteria          (subclasses, properties)
+#   D1 frames: families, versions, criteria          (subclasses, relations;
+#                                                      new use of (A4))
 #   D2 time and derivation: scopes, succession,
 #      periods, modes, procedures, runs               (properties, vocabulary,
 #                                                      new use of PROV)
@@ -15,9 +16,16 @@
 #   D4 result semantics: result types, polarity,
 #      values with units, typed tension               (classes, properties)
 #   D5 conditions on other carriers: applicability
-#      versus fulfilment                              (classes, properties)
+#      versus fulfilment                              (classes, relations)
 #   D6 evidence and data requirements                 (properties)
+# Domain vocabulary (not a modelling decision): carriers, operation
+# types, crop types, observation methods and the frame parameters read
+# by the check procedures.
 # Constraints on their joint use: agri-shapes.ttl
+# Every term is declared and carries the English label used in the
+# paper; local names stay German. Years and dates use xsd:gYear and
+# xsd:date, which lie outside the OWL 2 datatype map: DL reasoners have
+# to ignore them (HermiT: --ignoreUnsupportedDatatypes).
 ####################################################################
 
 @prefix dmfo:    <https://w3id.org/dmfo#> .
@@ -31,25 +39,26 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 
 <https://w3id.org/dmfo/profiles/agri> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/dmfo/profiles/agri/1.3.0> ;
     rdfs:label "DMFO agricultural profile"@en ;
-    owl:versionInfo "1.2.0" ;
+    owl:versionInfo "1.3.0" ;
     owl:imports <https://w3id.org/dmfo> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
 
 # --- Carriers -------------------------------------------------------
-akr:Ackerschlag   rdfs:subClassOf dmfo:TimeVaryingEntity ; rdfs:label "field"@en .
-akr:Betrieb       rdfs:subClassOf dmfo:TimeVaryingEntity ; rdfs:label "holding"@en .
-akr:Anbauzustand  rdfs:subClassOf dmfo:Manifestation ;     rdfs:label "crop state"@en .
-akr:Wertung       rdfs:subClassOf dul:Situation ;          rdfs:label "assessment"@en .
+akr:Ackerschlag   a owl:Class ; rdfs:subClassOf dmfo:TimeVaryingEntity ; rdfs:label "field"@en .
+akr:Betrieb       a owl:Class ; rdfs:subClassOf dmfo:TimeVaryingEntity ; rdfs:label "holding"@en .
+akr:Anbauzustand  a owl:Class ; rdfs:subClassOf dmfo:Manifestation ;     rdfs:label "crop state"@en .
+akr:Wertung       a owl:Class ; rdfs:subClassOf dul:Situation ;          rdfs:label "assessment"@en .
 
 # --- D1 Frames: families, versions, criteria -------------------------
-akr:Regelwerk         rdfs:subClassOf dul:Norm ;   rdfs:label "normative frame"@en .
-akr:Auswertungsrahmen rdfs:subClassOf dul:Method ; rdfs:label "analytic frame"@en ;
+akr:Regelwerk         a owl:Class ; rdfs:subClassOf dul:Norm ;   rdfs:label "normative frame"@en .
+akr:Auswertungsrahmen a owl:Class ; rdfs:subClassOf dul:Method ; rdfs:label "analytic frame"@en ;
     rdfs:comment "Accounting method, aggregation level or model assumption; a new use of (A4), whose range dul:Description already admits methods."@en .
-akr:Rahmenfamilie     rdfs:label "frame family"@en .
+akr:Rahmenfamilie     a owl:Class ; rdfs:label "frame family"@en .
 akr:familie a owl:ObjectProperty ; rdfs:domain dul:Description ; rdfs:range akr:Rahmenfamilie ;
     rdfs:label "belongs to family"@en .
-akr:Pruefkriterium rdfs:label "criterion"@en ;
+akr:Pruefkriterium a owl:Class ; rdfs:label "criterion"@en ;
     rdfs:comment "A single requirement of a frame family, with its legal or methodological source, or flagged as a model assumption."@en .
 akr:teilVon a owl:ObjectProperty ; rdfs:domain akr:Pruefkriterium ; rdfs:range akr:Rahmenfamilie ;
     rdfs:label "criterion of"@en .
@@ -74,28 +83,41 @@ akr:regiertAntragsjahr a owl:DatatypeProperty ; rdfs:domain dul:Description ; rd
 akr:giltFuerBerechnungenAb a owl:DatatypeProperty ; rdfs:domain dul:Description ; rdfs:range xsd:date ;
     rdfs:label "scope: governs computations from"@en ;
     rdfs:comment "A version scoped by computation date applies to every event year of a computation; this is how retroactive recalculation is represented."@en .
-akr:periodeVon a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:range xsd:gYear .
-akr:periodeBis a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:range xsd:gYear .
-akr:modus a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Bewertungsmodus ;
-    rdfs:label "evaluation mode"@en .
-akr:Geltend       a akr:Bewertungsmodus ; rdfs:label "applicable"@en .
+akr:periodeVon a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:range xsd:gYear ;
+    rdfs:label "assessment period from"@en .
+akr:periodeBis a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:range xsd:gYear ;
+    rdfs:label "assessment period to"@en .
+akr:modus a owl:ObjectProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( akr:Wertung prov:Activity ) ] ;
+    rdfs:range akr:Bewertungsmodus ;
+    rdfs:label "evaluation mode"@en ;
+    rdfs:comment "Mode of an assessment, or of a derivation run whose assessments take this mode (future periods of a run in force become prospective)."@en .
+akr:Bewertungsmodus a owl:Class ; rdfs:label "evaluation mode"@en .
+akr:Geltend       a akr:Bewertungsmodus ; rdfs:label "in force"@en ;
+    rdfs:comment "Under a version whose scope covers the assessment period (campaign-year scope) or the computation date (computation-date scope)."@en .
 akr:Historisch    a akr:Bewertungsmodus ; rdfs:label "historical"@en .
-akr:Kontrafaktisch a akr:Bewertungsmodus ; rdfs:label "counterfactual"@en .
-akr:Prospektiv    a akr:Bewertungsmodus ; rdfs:label "prospective, under an assumed continuing scope"@en .
+akr:Kontrafaktisch a akr:Bewertungsmodus ; rdfs:label "counterfactual"@en ;
+    rdfs:comment "Under a version that does not govern the assessment."@en .
+akr:Prospektiv    a akr:Bewertungsmodus ; rdfs:label "prospective"@en ;
+    rdfs:comment "A result for a period after the computation time, under an assumed continuing scope."@en .
 
-akr:Pruefverfahren rdfs:subClassOf prov:Plan ; rdfs:label "check procedure"@en ;
-    rdfs:comment "Implementation of one or more criteria; the source frame is not itself the plan."@en .
-akr:implementiert a owl:ObjectProperty ; rdfs:domain akr:Pruefverfahren ; rdfs:range akr:Pruefkriterium .
-akr:verfahrensversion a owl:DatatypeProperty ; rdfs:domain akr:Pruefverfahren .
+akr:Pruefverfahren a owl:Class ; rdfs:subClassOf prov:Plan ; rdfs:label "check procedure"@en ;
+    rdfs:comment "Implementation of one or more criteria; the source frame is not itself the plan. A run following the procedure selects the frame version by scope."@en .
+akr:implementiert a owl:ObjectProperty ; rdfs:domain akr:Pruefverfahren ; rdfs:range akr:Pruefkriterium ;
+    rdfs:label "implements criterion"@en .
+akr:verfahrensversion a owl:DatatypeProperty ; rdfs:domain akr:Pruefverfahren ;
+    rdfs:label "procedure version"@en .
 
 # --- D3 Assessment status ---------------------------------------------
 akr:anwendbarkeit a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Anwendbarkeit ;
     rdfs:label "applicability"@en .
+akr:Anwendbarkeit a owl:Class ; rdfs:label "applicability"@en .
 akr:Anwendbar     a akr:Anwendbarkeit ; rdfs:label "applicable"@en .
 akr:NichtAnwendbar a akr:Anwendbarkeit ; rdfs:label "not applicable"@en .
 akr:Ungeklaert    a akr:Anwendbarkeit ; rdfs:label "undetermined"@en .
 akr:bearbeitungsstand a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Bearbeitungsstand ;
     rdfs:label "processing status"@en .
+akr:Bearbeitungsstand a owl:Class ; rdfs:label "processing status"@en .
 akr:Ausstehend    a akr:Bearbeitungsstand ; rdfs:label "pending"@en .
 akr:Blockiert     a akr:Bearbeitungsstand ; rdfs:label "blocked"@en .
 akr:Abgeschlossen a akr:Bearbeitungsstand ; rdfs:label "completed"@en .
@@ -107,62 +129,160 @@ akr:unterliegt a owl:ObjectProperty ; rdfs:domain akr:Ackerschlag ; rdfs:range d
 akr:verdict a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Ergebnis ;
     rdfs:label "result"@en ;
     rdfs:comment "Only for applicable, completed assessments (agri-shapes.ttl)."@en .
-akr:DeontischerStatus rdfs:subClassOf akr:Ergebnis ; rdfs:label "deontic status"@en .
-akr:Klassifikation    rdfs:subClassOf akr:Ergebnis ; rdfs:label "classification"@en .
-akr:Anrechnung        rdfs:subClassOf akr:Ergebnis ; rdfs:label "crediting"@en .
-akr:Quantitaet        rdfs:subClassOf akr:Ergebnis ; rdfs:label "quantity"@en ;
+akr:Ergebnis          a owl:Class ; rdfs:label "result"@en .
+akr:DeontischerStatus a owl:Class ; rdfs:subClassOf akr:Ergebnis ; rdfs:label "deontic status"@en .
+akr:Klassifikation    a owl:Class ; rdfs:subClassOf akr:Ergebnis ; rdfs:label "classification"@en .
+akr:Anrechnung        a owl:Class ; rdfs:subClassOf akr:Ergebnis ; rdfs:label "crediting"@en .
+akr:Quantitaet        a owl:Class ; rdfs:subClassOf akr:Ergebnis ; rdfs:label "quantity"@en ;
     rdfs:comment "Requires akr:wert and akr:einheit."@en .
-akr:polaritaet a owl:DatatypeProperty ; rdfs:domain akr:Ergebnis .
-akr:wert    a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:range xsd:decimal .
-akr:einheit a owl:DatatypeProperty ; rdfs:domain akr:Wertung .
+akr:polaritaet a owl:DatatypeProperty ; rdfs:domain akr:Ergebnis ; rdfs:label "polarity"@en ;
+    rdfs:comment "For the holding: favourable (+), unfavourable (-) or neutral (0). Opposite polarity alone does not make a conflict candidate."@en .
+akr:wert    a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:range xsd:decimal ; rdfs:label "value"@en .
+akr:einheit a owl:DatatypeProperty ; rdfs:domain akr:Wertung ; rdfs:label "unit"@en .
 
-akr:Verstoss a akr:DeontischerStatus ; akr:polaritaet "-" .
-akr:Unzulaessig a akr:DeontischerStatus ; akr:polaritaet "-" .
-akr:Ausschlusskriterium a akr:DeontischerStatus ; akr:polaritaet "-" .
-akr:Konform a akr:DeontischerStatus ; akr:polaritaet "+" .
-akr:FruchtwechselErfuellt a akr:DeontischerStatus ; akr:polaritaet "+" .
-akr:FruchtwechselVerletzt a akr:DeontischerStatus ; akr:polaritaet "-" .
-akr:HauptkulturMais a akr:Klassifikation ; akr:polaritaet "0" .
-akr:HauptkulturGemenge a akr:Klassifikation ; akr:polaritaet "0" .
-akr:Bilanzposten a akr:Klassifikation ; akr:polaritaet "0" ;
+akr:Verstoss a akr:DeontischerStatus ; akr:polaritaet "-" ; rdfs:label "breach"@en .
+akr:Unzulaessig a akr:DeontischerStatus ; akr:polaritaet "-" ; rdfs:label "inadmissible"@en .
+akr:Ausschlusskriterium a akr:DeontischerStatus ; akr:polaritaet "-" ; rdfs:label "exclusion criterion"@en .
+akr:Konform a akr:DeontischerStatus ; akr:polaritaet "+" ; rdfs:label "compliant"@en .
+akr:FruchtwechselErfuellt a akr:DeontischerStatus ; akr:polaritaet "+" ; rdfs:label "crop rotation met"@en .
+akr:FruchtwechselVerletzt a akr:DeontischerStatus ; akr:polaritaet "-" ; rdfs:label "crop rotation breached"@en .
+akr:HauptkulturMais a akr:Klassifikation ; akr:polaritaet "0" ; rdfs:label "main crop maize"@en .
+akr:HauptkulturGemenge a akr:Klassifikation ; akr:polaritaet "0" ; rdfs:label "main crop mixture"@en .
+akr:Bilanzposten a akr:Klassifikation ; akr:polaritaet "0" ; rdfs:label "balance item"@en ;
     rdfs:comment "Balance-relevant, not quantified."@en .
-akr:Anrechenbar a akr:Anrechnung ; akr:polaritaet "+" .
-akr:Gutschrift a akr:Anrechnung ; akr:polaritaet "+" .
-akr:Emissionsbeitrag a akr:Quantitaet ; akr:polaritaet "0" .
+akr:Anrechenbar a akr:Anrechnung ; akr:polaritaet "+" ; rdfs:label "creditable"@en .
+akr:Gutschrift a akr:Anrechnung ; akr:polaritaet "+" ; rdfs:label "credit"@en .
+akr:Emissionsbeitrag a akr:Quantitaet ; akr:polaritaet "0" ; rdfs:label "emission contribution"@en .
 
 # Divergence, conflict candidates and conflicts are kept apart:
 #   divergence          different results or result types (query)
-#   conflict candidate  opposite polarity of completed results (query)
+#   conflict candidate  an explicit comparison rule over completed results in
+#                       force, e.g. crediting in one family against a prohibition
+#                       in another (query); polarity alone does not identify one
 #   goal conflict       asserted: one frame credits what another prohibits
 #   deontic conflict    asserted: requirements incompatible for the same action
-#   evidential conflict akr:widersprichtObs between observations (D6)
+#   evidential conflict akr:widersprichtObs between observations of one state (D6)
 akr:tensionWith a owl:ObjectProperty , owl:SymmetricProperty ;
-    rdfs:domain akr:Wertung ; rdfs:range akr:Wertung .
+    rdfs:domain akr:Wertung ; rdfs:range akr:Wertung ; rdfs:label "asserted conflict"@en .
 akr:zielkonfliktMit a owl:ObjectProperty , owl:SymmetricProperty ;
     rdfs:subPropertyOf akr:tensionWith ; rdfs:label "goal conflict"@en .
 akr:normkonfliktMit a owl:ObjectProperty , owl:SymmetricProperty ;
     rdfs:subPropertyOf akr:tensionWith ; rdfs:label "deontic conflict"@en .
 
 # --- D5 Conditions on other carriers ----------------------------------
-akr:Anwendbarkeitsbedingung rdfs:label "applicability condition"@en ;
+akr:Anwendbarkeitsbedingung a owl:Class ; rdfs:label "applicability condition"@en ;
     rdfs:comment "Decides whether a criterion applies at all, e.g. a holding-level exemption."@en .
-akr:Erfuellungsbedingung rdfs:label "fulfilment condition"@en ;
+akr:Erfuellungsbedingung a owl:Class ; rdfs:label "fulfilment condition"@en ;
     rdfs:comment "Decides whether an applicable criterion is met, e.g. a holding-level quota."@en .
-akr:applicabilityCondition a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Anwendbarkeitsbedingung .
-akr:fulfilmentCondition    a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Erfuellungsbedingung .
-akr:conditionOn    a owl:ObjectProperty ; rdfs:range dmfo:TimeVaryingEntity .
-akr:conditionBasis a owl:ObjectProperty ; rdfs:range akr:Pruefkriterium .
-akr:conditionHolds a owl:DatatypeProperty ; rdfs:range xsd:boolean .
+akr:applicabilityCondition a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Anwendbarkeitsbedingung ;
+    rdfs:label "applicability condition"@en .
+akr:fulfilmentCondition    a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Erfuellungsbedingung ;
+    rdfs:label "fulfilment condition"@en .
+akr:conditionOn    a owl:ObjectProperty ; rdfs:range dmfo:TimeVaryingEntity ; rdfs:label "condition on carrier"@en .
+akr:conditionBasis a owl:ObjectProperty ; rdfs:range akr:Pruefkriterium ; rdfs:label "condition basis"@en .
+akr:conditionHolds a owl:DatatypeProperty ; rdfs:range xsd:boolean ; rdfs:label "condition holds"@en .
 
 # --- D6 Evidence and data requirements -------------------------------
+# Evidence of an assessment: direct (akr:stuetztSich), or through a state (A3):
+# the assessed one (akr:bewertetZustand) or the one the assessed operation
+# generated (A5).
 akr:bewertet        a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range prov:Activity ;
     rdfs:label "assesses operation"@en .
 akr:bewertetZustand a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range dmfo:Manifestation ;
     rdfs:label "assesses state"@en .
 akr:stuetztSich     a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range sosa:Observation ;
     rdfs:label "rests on (direct evidence)"@en .
-akr:evidenzstaerke  a owl:DatatypeProperty ; rdfs:domain sosa:Observation .
-akr:widersprichtObs a owl:ObjectProperty ; rdfs:domain sosa:Observation ; rdfs:range sosa:Observation .
-akr:erfasstMerkmal  a owl:ObjectProperty ; rdfs:domain prov:Activity ; rdfs:range akr:Datenmerkmal .
-akr:benoetigtMerkmal a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Datenmerkmal .
-akr:blockiertDurch  a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Datenmerkmal .
+akr:evidenzstaerke  a owl:DatatypeProperty ; rdfs:domain sosa:Observation ;
+    rdfs:label "evidential strength"@en .
+akr:widersprichtObs a owl:ObjectProperty ; rdfs:domain sosa:Observation ; rdfs:range sosa:Observation ;
+    rdfs:label "contradicts (evidential conflict)"@en .
+akr:Datenmerkmal    a owl:Class ; rdfs:label "data attribute"@en .
+akr:erfasstMerkmal  a owl:ObjectProperty ; rdfs:domain prov:Activity ; rdfs:range akr:Datenmerkmal ;
+    rdfs:label "captures attribute"@en .
+akr:benoetigtMerkmal a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Datenmerkmal ;
+    rdfs:label "requires attribute"@en .
+akr:blockiertDurch  a owl:ObjectProperty ; rdfs:domain akr:Wertung ; rdfs:range akr:Datenmerkmal ;
+    rdfs:label "blocked by missing attribute"@en .
+
+####################################################################
+# Domain vocabulary — not a modelling decision
+####################################################################
+
+# --- holdings and fields -----------------------------------------------
+akr:bewirtschaftetVon a owl:ObjectProperty ; rdfs:domain akr:Ackerschlag ; rdfs:range akr:Betrieb ;
+    rdfs:label "managed by"@en .
+akr:ackerflaecheHa a owl:DatatypeProperty ; rdfs:domain akr:Betrieb ; rdfs:range xsd:decimal ;
+    rdfs:label "arable land (ha)"@en .
+akr:gruenlandanteil a owl:DatatypeProperty ; rdfs:domain akr:Betrieb ; rdfs:range xsd:decimal ;
+    rdfs:label "grassland share"@en .
+akr:istOekobetrieb a owl:DatatypeProperty ; rdfs:domain akr:Betrieb ; rdfs:range xsd:boolean ;
+    rdfs:label "is an organic holding"@en .
+akr:nDurchschnittGesamtKgHa a owl:DatatypeProperty ; rdfs:domain akr:Betrieb ; rdfs:range xsd:decimal ;
+    rdfs:label "average total N (kg/ha)"@en .
+akr:nDurchschnittMineralKgHa a owl:DatatypeProperty ; rdfs:domain akr:Betrieb ; rdfs:range xsd:decimal ;
+    rdfs:label "average mineral N (kg/ha)"@en .
+
+# --- crop states -------------------------------------------------------
+akr:antragsjahr a owl:DatatypeProperty ; rdfs:domain akr:Anbauzustand ; rdfs:range xsd:gYear ;
+    rdfs:label "application year"@en .
+akr:Kulturart a owl:Class ; rdfs:label "crop type"@en .
+akr:kulturart a owl:ObjectProperty ; rdfs:domain akr:Anbauzustand ; rdfs:range akr:Kulturart ;
+    rdfs:label "crop type"@en .
+akr:Silomais a akr:Kulturart ; rdfs:label "silage maize"@en .
+akr:MaisBohnenGemenge a akr:Kulturart ; rdfs:label "maize-bean mixture"@en .
+
+# --- operations --------------------------------------------------------
+akr:Schlagteilung a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "field split"@en .
+akr:Bodenbearbeitung a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "tillage"@en .
+akr:Aussaat a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "sowing"@en .
+akr:Duengung a owl:Class ; rdfs:subClassOf prov:Activity ; rdfs:label "fertilisation"@en .
+akr:Pflanzenschutzanwendung a owl:Class ; rdfs:subClassOf prov:Activity ;
+    rdfs:label "plant-protection application"@en .
+akr:aufSchlag a owl:ObjectProperty ; rdfs:domain prov:Activity ; rdfs:range akr:Ackerschlag ;
+    rdfs:label "on field"@en .
+akr:arbeitstiefeCm a owl:DatatypeProperty ; rdfs:domain prov:Activity ; rdfs:range xsd:decimal ;
+    rdfs:label "working depth (cm)"@en .
+akr:mengeM3ProHa a owl:DatatypeProperty ; rdfs:domain prov:Activity ; rdfs:range xsd:decimal ;
+    rdfs:label "application rate (m3/ha)"@en .
+akr:nGehaltKgProM3 a owl:DatatypeProperty ; rdfs:domain prov:Activity ; rdfs:range xsd:decimal ;
+    rdfs:label "N content (kg/m3)"@en .
+akr:Ausbringtechnik a owl:Class ; rdfs:label "application technique"@en .
+akr:geraet a owl:ObjectProperty ; rdfs:domain prov:Activity ; rdfs:range akr:Ausbringtechnik ;
+    rdfs:label "application technique"@en .
+akr:Schleppschlauch a akr:Ausbringtechnik ; rdfs:label "trailing hose"@en .
+
+# --- parameters of frame versions, read by the check procedures ----------
+akr:normativeGrundlage a owl:DatatypeProperty ; rdfs:domain akr:Regelwerk ;
+    rdfs:label "normative basis"@en .
+akr:mischkulturZaehltAlsMais a owl:DatatypeProperty ; rdfs:domain akr:Regelwerk ; rdfs:range xsd:boolean ;
+    rdfs:label "maize mixture counts as maize"@en .
+akr:ef1 a owl:DatatypeProperty ; rdfs:domain akr:Auswertungsrahmen ; rdfs:range xsd:decimal ;
+    rdfs:label "emission factor EF1"@en .
+akr:gwpN2O a owl:DatatypeProperty ; rdfs:domain akr:Auswertungsrahmen ; rdfs:range xsd:decimal ;
+    rdfs:label "GWP100 of N2O"@en .
+akr:Modell a owl:Class ; rdfs:label "model"@en .
+akr:basismodell a owl:ObjectProperty ; rdfs:domain akr:Auswertungsrahmen ; rdfs:range akr:Modell ;
+    rdfs:label "base model"@en .
+akr:Ertragsmodell a akr:Modell ; rdfs:label "yield model"@en .
+akr:Aggregationsebene a owl:Class ; rdfs:label "aggregation level"@en .
+akr:aggregationsebene a owl:ObjectProperty ; rdfs:domain akr:Auswertungsrahmen ; rdfs:range akr:Aggregationsebene ;
+    rdfs:label "aggregation level"@en .
+akr:EbeneSchlag a akr:Aggregationsebene ; rdfs:label "field level"@en .
+akr:EbeneTeilflaeche a akr:Aggregationsebene ; rdfs:label "sub-field level"@en .
+
+# --- observations ------------------------------------------------------
+akr:Erhebungsmethode a owl:Class ; rdfs:label "collection method"@en .
+akr:erhebungsmethode a owl:ObjectProperty ; rdfs:domain sosa:Observation ; rdfs:range akr:Erhebungsmethode ;
+    rdfs:label "collection method"@en .
+akr:Antragsangabe a akr:Erhebungsmethode ; rdfs:label "aid-application declaration"@en .
+akr:Fernerkundung a akr:Erhebungsmethode ; rdfs:label "remote sensing"@en .
+akr:Maschinentelemetrie a akr:Erhebungsmethode ; rdfs:label "machine telemetry"@en .
+akr:Beleg a akr:Erhebungsmethode ; rdfs:label "document"@en .
+akr:Aufzeichnungspflicht a akr:Erhebungsmethode ; rdfs:label "mandatory record"@en .
+akr:Modellrechnung a akr:Erhebungsmethode ; rdfs:label "model calculation"@en .
+akr:gemeldeteKulturart a owl:ObjectProperty ; rdfs:domain sosa:Observation ; rdfs:range akr:Kulturart ;
+    rdfs:label "declared crop type"@en .
+akr:klassifizierteKulturart a owl:ObjectProperty ; rdfs:domain sosa:Observation ; rdfs:range akr:Kulturart ;
+    rdfs:label "classified crop type"@en .
+akr:konfidenz a owl:DatatypeProperty ; rdfs:domain sosa:Observation ; rdfs:range xsd:decimal ;
+    rdfs:label "confidence"@en .

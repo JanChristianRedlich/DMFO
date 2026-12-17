@@ -14,6 +14,7 @@ Run:  python3 evaluate.py      (writes results.json and derived.ttl; exit code 1
 """
 import copy
 import json
+import time
 from pathlib import Path
 
 from pyshacl import validate
@@ -58,7 +59,7 @@ CQ = [
      "SELECT ?z ?a WHERE { ?z dmfo:stateWasGeneratedBy ?a }"),
     ("CQ-06", "II", "A3", "On what evidence, of which strength, does a crop state rest?",
      "SELECT ?z ?o ?st WHERE { ?z dmfo:evidencedBy ?o . ?o akr:evidenzstaerke ?st }"),
-    ("CQ-07", "II", "A4", "Which applicable assessments does an operation carry, under which frame version and criterion?",
+    ("CQ-07", "II", "A4", "Which assessments in force does an operation carry, under which frame version and criterion?",
      """SELECT ?a ?c ?k WHERE { ?w akr:bewertet ?a ; dmfo:governedBy ?c ; akr:kriterium ?k ;
         akr:modus akr:Geltend }"""),
     ("CQ-08", "II", "A6", "Which assessments are bound to a designated zone?",
@@ -401,7 +402,9 @@ def ghg_run(g, out, run_id):
         out.add((node, AKR.verdict, AKR.Emissionsbeitrag))
         out.add((node, AKR.wert, Literal(str(value), datatype=XSD.decimal)))
         out.add((node, AKR.einheit, Literal("kg CO2-eq/ha")))
-    out.add((run_node, PROV.used, a))
+    # the operation is a prov:Activity, which PROV-O keeps disjoint from prov:Entity,
+    # so the run is informed by it rather than using it
+    out.add((run_node, PROV.wasInformedBy, a))
     return n_input, values, short(in_force)
 
 
@@ -577,13 +580,21 @@ def to_projection(g):
 
 
 def baseline(graph, exp, variants):
+    """Classify each CQ on a baseline graph.
+
+    same       the original query, or its fixed rewrite in `variants`, returns the expected set
+    different  the rewrite returns a non-empty set other than the expected one, e.g. a superset,
+               a subset, an overlapping set, a projection without some of the expected
+               columns or rows at operation instead of assessment level
+    none       no rewrite exists, or the rewrite returns an empty set
+    """
     out = {}
     for cid, *_, q in CQ:
-        same = run(graph, q)
-        if same == exp[cid]:
+        if run(graph, q) == exp[cid]:
             out[cid] = "same"
         elif cid in variants:
-            out[cid] = "same" if run(graph, variants[cid]) == exp[cid] else "coarser"
+            rows = run(graph, variants[cid])
+            out[cid] = "same" if rows == exp[cid] else "different" if rows else "none"
         else:
             out[cid] = "none"
     return out
@@ -620,7 +631,9 @@ def main():
     g = load(*BASE)
     fixtures = load(*BASE, "agri-tests.ttl")
     exp = expected()
+    started = time.perf_counter()
     result = e1(g)
+    e1_seconds = time.perf_counter() - started
     derived = Graph()
     derived.bind("akr", AKR); derived.bind("dmfo", DMFO); derived.bind("prov", PROV); derived.bind("ex", EX)
     runs = e4(g, derived)
@@ -644,6 +657,8 @@ def main():
     derived.serialize(HERE / "derived.ttl", format="turtle")
 
     print("Instance:", out["stats"])
+    # machine-dependent, so printed only and not written to results.json
+    print(f"E1 query time: {e1_seconds:.3f} s for {len(CQ)} CQs")
     print(f"\n{'ID':6} {'cl':4} {'n':>3} {'exp':>4} {'match':5}  B1      B2")
     for cid, cl, *_ in CQ:
         r = out["e1"][cid]

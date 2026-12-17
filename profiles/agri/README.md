@@ -7,13 +7,17 @@ questions, boundary cases, SHACL validation, baselines, dependency analysis and 
 the files in this folder.
 
 Namespace: `https://w3id.org/dmfo/profiles/agri#` (prefix `akr:`; German local names with English
-labels).
+labels). Ontology IRI `https://w3id.org/dmfo/profiles/agri`, version IRI
+`https://w3id.org/dmfo/profiles/agri/1.3.0`. Every term is declared; years and dates use `xsd:gYear`
+and `xsd:date`, which lie outside the OWL 2 datatype map, so a DL reasoner has to ignore them
+(HermiT: `--ignoreUnsupportedDatatypes`); with that option, DMFO, its imports, profile, case,
+fixtures and derived assessments are consistent.
 
 ## Files
 
 | File | Content | Triples |
 |---|---|---|
-| `agri-tbox.ttl` | Profile: modelling decisions D1–D6 over DMFO 1.0.0 | 205 |
+| `agri-tbox.ttl` | Profile: modelling decisions D1–D6 over DMFO (core axioms as in 1.0.0) and the domain vocabulary of the case; every term declared, with the English label used in the paper | 412 |
 | `agri-abox.ttl` | Case: holding A, fields 04/12/13, five operations 2026, ten frame versions in six families, 16 criteria, 18 asserted assessments | 640 |
 | `agri-shapes.ttl` | SHACL shapes for the joint use of the profile terms, plus the check-set shape (silent pairs, severity Info) | 122 |
 | `agri-tests.ttl` | Fixtures for the boundary cases T3 (10-ha exemption) and T4 (missing crop state) | 47 |

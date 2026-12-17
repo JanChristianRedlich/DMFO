@@ -1,5 +1,5 @@
 ####################################################################
-# DMFO agricultural profile (akr:) — SHACL shapes, release 1.2.0
+# DMFO agricultural profile (akr:) — SHACL shapes, release 1.3.0
 # Constraints on the joint use of the profile terms. Shapes with
 # severity sh:Violation must hold for every assessment; the check-set
 # shape reports silent operation-frame pairs with severity sh:Info.
@@ -63,14 +63,14 @@ akr:WertungShape a sh:NodeShape ;
         sh:select """SELECT $this WHERE { $this akr:kriterium ?k ; dmfo:governedBy ?c .
             ?k akr:teilVon ?f . FILTER NOT EXISTS { ?c akr:familie ?f } }""" ] ;
     sh:sparql [
-        sh:message "An applicable assessment must lie within the campaign-year scope of its frame version." ;
+        sh:message "An assessment in force must lie within the campaign-year scope of its frame version." ;
         sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
         sh:select """SELECT $this WHERE { $this akr:modus akr:Geltend ; dmfo:governedBy ?c ;
                                              akr:periodeBis ?p .
             ?c akr:regiertAntragsjahr ?any .
             FILTER NOT EXISTS { ?c akr:regiertAntragsjahr ?y . FILTER(STR(?y) = STR(?p)) } }""" ] ;
     sh:sparql [
-        sh:message "An applicable assessment must use the method version in force at computation time." ;
+        sh:message "An assessment in force must use the method version in force at computation time." ;
         sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
         sh:select """SELECT $this WHERE { $this akr:modus akr:Geltend ; dmfo:governedBy ?c ;
                                              prov:wasGeneratedBy ?run .
@@ -86,7 +86,7 @@ akr:PruefumfangShape a sh:NodeShape ;
     sh:targetSubjectsOf akr:aufSchlag ;
     sh:severity sh:Info ;
     sh:sparql [
-        sh:message "Silent pair: no applicable assessment for a frame version in the field's check set." ;
+        sh:message "Silent pair: no assessment in force for a frame version in the field's check set." ;
         sh:prefixes <https://w3id.org/dmfo/profiles/agri/shapes> ;
         sh:select """SELECT $this ?value WHERE { $this akr:aufSchlag ?s . ?s akr:unterliegt ?value .
             FILTER NOT EXISTS { ?w akr:bewertet $this ; dmfo:governedBy ?value ;
